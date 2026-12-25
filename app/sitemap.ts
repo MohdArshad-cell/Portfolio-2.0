@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const logs = getSortedLogsData().map((log) => ({
     url: `${baseUrl}/logs/${log.slug}`,
-    lastModified: new Date(log.date),
+    lastModified: new Date(log.updatedAt ?? log.date),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));

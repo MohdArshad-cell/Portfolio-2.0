@@ -40,6 +40,7 @@ export default function ProjectClient({ project: p }: { project: Project }) {
     {p.mermaidCode && <Mermaid chart={p.mermaidCode} projectId={p.id} />}
     {study && <>
       <h2>Request flow</h2><ol>{study.flow.map(step => <li key={step}>{step}</li>)}</ol>
+      {p.id === "gateflow" && <pre><code>{'@RateLimit\n@GetMapping("/limited")'}</code></pre>}
       <h2>Engineering decisions</h2>
       <div className="table-scroll" tabIndex={0} role="region" aria-label="Engineering decisions">
         <table><thead><tr><th>Decision</th><th>Approach</th><th>Reason</th><th>Trade-off</th></tr></thead>
@@ -47,7 +48,9 @@ export default function ProjectClient({ project: p }: { project: Project }) {
         </table>
       </div>
       <aside className="trace"><span className="eyebrow">Illustrative example</span><h3>{study.example}</h3>
-        <ol>{study.trace.map(step => <li key={step}>{step}</li>)}</ol></aside>
+        <ol>{study.trace.map(step => <li key={step}>{step}</li>)}</ol>
+        {p.id === "readme-pro" && <pre><code>{"- A notes app.\n+ HTTP requests enter api.py.\n+ store.py persists notes in SQLite."}</code></pre>}
+      </aside>
       <h2>Failure handling and limitations</h2><p>{study.failure}</p>
       {study.sources?.map(([label, file]) => <a className="text-link" key={file} href={p.github + "/blob/main/" + file}>{label}<ExternalLink /></a>)}
       {p.metrics?.map(m => <p key={m.scope + m.statistic}><a href={m.evidenceUrl}>{m.scope} · {m.statistic} {m.value} {m.unit} · {m.date} · {m.conditions}</a></p>)}

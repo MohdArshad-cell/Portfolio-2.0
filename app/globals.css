@@ -224,3 +224,25 @@ body:has(dialog[open]) { overflow: hidden; }
   html { scroll-behavior: auto; }
   *,*::before,*::after { transition: none !important; animation: none !important; }
 }
+
+.post-list article { display: grid; grid-template-columns: minmax(180px, 24%) 1fr; gap: 26px; border-top: 1px solid var(--line); padding: 28px 0; }
+.post-list h3 { font-size: clamp(1.25rem,2vw,1.6rem); line-height: 1.32; }
+.post-list h3 svg { display: inline; color: var(--accent); }
+.post-list .meta a { display: block; color: var(--accent); margin-top: 5px; }
+.post-list p { margin: 8px 0 0; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0; }
+.filters button { padding: 6px 14px; border: 1px solid var(--line); font-size: .85rem; border-radius: 30px; }
+.filters button:hover, .filters [aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--wash); }
+.reader pre, .code-tools { background: var(--panel); padding: 16px; font-size: .88rem; }
+.code-tools { margin-top: 22px; padding-block: 9px; border-bottom: 1px solid var(--line); }
+.code-tools button { color: var(--accent); }
+.article-body { margin-bottom: 28px; }
+.article-body h2 a { color: inherit !important; }
+.article-body h2 a:hover::after { content: " #"; color: var(--accent); }
+.article-body ul { list-style: disc; padding-left: 22px; }
+#github summary { margin-bottom: 16px; }
+#github a { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .post-list article { grid-template-columns: 1fr; gap: 12px; }
+  .post-list .meta a { display: inline-block; margin-left: 10px; }
+}

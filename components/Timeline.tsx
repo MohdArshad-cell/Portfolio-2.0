@@ -3,7 +3,7 @@ import SectionTitle from "./SectionTitle";
 
 export default function Timeline() {
   return <section className="block-section" id="achievements">
-    <SectionTitle index="06" label="Education" title="Education & milestones" />
+    <SectionTitle index="08" label="Education" title="Education & milestones" />
     <div className="paper">
       <div>
         <span className="eyebrow">{education.period} · CGPA {education.grade}</span>

@@ -1,3 +1,4 @@
+import ArticleBrowser from "@/components/ArticleBrowser";
 import Link from "next/link";
 import { getSortedLogsData } from "@/lib/markdown";
 
@@ -10,10 +11,8 @@ export const metadata = {
 export default function LogsIndex() {
   return <div className="reader">
     <Link href="/">← Home</Link>
+    <p className="eyebrow">System logs</p>
     <h1>Engineering writing</h1>
-    {getSortedLogsData().map(post => <article key={post.slug}>
-      <h2><Link href={"/logs/" + post.slug}>{post.title}</Link></h2>
-      <time className="meta">{post.date}</time><p>{post.description}</p>
-    </article>)}
+    <ArticleBrowser posts={getSortedLogsData()} />
   </div>;
 }

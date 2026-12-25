@@ -16,7 +16,7 @@ export default function Contact() {
     }
   }
   return <footer id="contact" className="block-section">
-    <SectionTitle index="07" label="Contact" title="Get in touch" />
+    <SectionTitle index="10" label="Contact" title="Get in touch" />
     <p>{profile.invitation}</p>
     <p className="email">{profile.email}</p>
     <div className="actions">

@@ -3,7 +3,7 @@ import SectionTitle from "./SectionTitle";
 
 export default function Research() {
   return <section className="block-section" id="research">
-    <SectionTitle index="04" label="Research" title={research.name} />
+    <SectionTitle index="05" label="Research" title={research.name} />
     <div className="paper">
       <div>
         <p className="eyebrow">Conference paper presented</p>

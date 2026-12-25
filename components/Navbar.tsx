@@ -9,7 +9,7 @@ import { profile } from "@/data/profile";
 
 const sections = [
   ["about", "About"], ["experience", "Experience"], ["projects", "Projects"],
-  ["skills", "Skills"], ["research", "Research"], ["credentials", "Credentials"],
+  ["clients", "Clients"], ["research", "Research"], ["writing", "Writing"],
 ];
 
 export default function Navbar() {
