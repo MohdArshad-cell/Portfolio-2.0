@@ -16,10 +16,10 @@ async function resolveProject({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const project = await resolveProject(props);
-  return { title: `${project.title} | Mohd Arshad`, description: project.desc };
+  return { title: `${project.title} | Mohd Arshad`, description: project.desc, alternates: { canonical: "/project/" + project.id } };
 }
 
 export default async function ProjectDetails(props: Props) {
   const project = await resolveProject(props);
-  return <ProjectClient project={project} id={project.id} />;
+  return <ProjectClient project={project} />;
 }

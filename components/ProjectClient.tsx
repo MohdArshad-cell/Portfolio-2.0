@@ -1,73 +1,61 @@
-"use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowLeft, Github } from "lucide-react";
-import Mermaid from "@/components/Mermaid";
-import type { Project as ProjectData } from "@/data/projects";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, Github, ExternalLink } from "lucide-react";
+import { caseStudies, projectUrl, type Project } from "@/data/projects";
+import { studies } from "@/data/studies";
+import { getSortedLogsData } from "@/lib/markdown";
+import Mermaid from "./Mermaid";
 
-export default function ProjectClient({ project, id }: { project: ProjectData, id: string }) {
-  if (!project) return (
-    <div className="min-h-screen font-sans selection:bg-[#00f3ff] selection:text-black pb-24 flex flex-col items-center justify-center text-red-500 font-mono gap-4">
-      <div>SYSTEM_ERROR: PROJECT_NOT_FOUND // ID: {id}</div>
-      <Link href="/" className="text-[#00f3ff] hover:underline">../RETURN_HOME</Link>
+const screens = [
+  ["bullet-rewriter", "Editing a résumé bullet"],
+  ["job-fit", "Comparing a sample résumé with job requirements"],
+  ["resume-diff", "Reviewing revisions side by side"],
+];
+
+export default function ProjectClient({ project: p }: { project: Project }) {
+  const study = studies[p.id];
+  const next = caseStudies[caseStudies.findIndex(item => item.id === p.id) + 1];
+  const article = getSortedLogsData().find(post => post.projectId === p.id);
+  return <article className="reader">
+    <Link className="text-link" href="/#projects"><ArrowLeft />All projects</Link>
+    <p className="eyebrow">0{p.rank} / {p.kind}</p>
+    <h1>{p.title}</h1><p className="lead">{p.subtitle}</p>
+    <p>{p.desc}</p>
+    <div className="actions">
+      {p.demo && <a className="btn primary" href={p.demo}>Live demo <ExternalLink /></a>}
+      <a className="btn" href={p.github}><Github />GitHub</a>
     </div>
-  );
-
-  return (
-    <div className="min-h-screen font-sans selection:bg-[#00f3ff] selection:text-black pb-24">
-      
-      {/* Header Image Placeholder */}
-      <div className="h-[40vh] w-full bg-gradient-to-b from-[#15192b] to-transparent relative flex items-center justify-center border-b border-black/5 dark:border-white/5">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,243,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(0,243,255,0.05)_1px,transparent_1px)] bg-[size:40px_40px]" />
-        <h1 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#00f3ff] to-[#7000ff] z-10 px-4 text-center tracking-tight">
-          {project.title}
-        </h1>
+    {p.demo && <p className="meta">Public tools are available without signing in. Account features require login.</p>}
+    <ul className="tags">{p.tech.map(t => <li key={t}>{t}</li>)}</ul>
+    {study && <>
+      <h2>The problem</h2><p>{study.problem}</p>
+      <h2>My contribution</h2><p>{study.contribution}</p>
+    </>}
+    {p.id === "careercatalyst" && <div className="gallery">{screens.map(([file, caption]) =>
+      <figure key={file}><a href={"/asset/" + file + ".jpg"}>
+        <Image alt={caption} src={"/asset/" + file + ".jpg"} width={1360} height={1000} sizes="(max-width: 650px) 90vw, 300px"/>
+      </a><figcaption>{caption}</figcaption></figure>)}</div>}
+    <h2 id="architecture">System architecture</h2>
+    <p>{p.content}</p>
+    {p.mermaidCode && <Mermaid chart={p.mermaidCode} projectId={p.id} />}
+    {study && <>
+      <h2>Request flow</h2><ol>{study.flow.map(step => <li key={step}>{step}</li>)}</ol>
+      <h2>Engineering decisions</h2>
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Engineering decisions">
+        <table><thead><tr><th>Decision</th><th>Approach</th><th>Reason</th><th>Trade-off</th></tr></thead>
+          <tbody>{study.decisions.map(row => <tr key={row[0]}>{row.map(cell => <td key={cell}>{cell}</td>)}</tr>)}</tbody>
+        </table>
       </div>
-
-      <div className="max-w-4xl mx-auto px-6 -mt-20 relative z-20">
-        <Link href="/#projects" className="inline-flex items-center gap-2 text-[#00f3ff] hover:underline mb-8 font-mono bg-white/80 dark:bg-[#0b0d17]/80 px-4 py-2 rounded backdrop-blur border border-black/10 dark:border-white/10">
-          <ArrowLeft size={16} /> ../RETURN_ROOT
-        </Link>
-
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="glass-card bg-white/40 dark:bg-[#15192b]/60 p-8 md:p-12 rounded-2xl border-t-4 border-[#00f3ff]"
-        >
-          <div className="flex flex-col md:flex-row justify-between items-start mb-8 gap-4">
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{project.subtitle}</h2>
-              <p className="font-mono text-xs text-gray-500">SYS_ID: {id.toUpperCase()}</p>
-            </div>
-            <a href={project.github} target="_blank" className="flex items-center gap-2 px-4 py-2 bg-[#00f3ff]/10 rounded-full text-[#00f3ff] hover:bg-[#00f3ff] hover:text-black transition-all text-sm font-mono border border-[#00f3ff]/20">
-              <Github size={18} /> VIEW_REPO
-            </a>
-          </div>
-
-          <p className="mb-6">{project.desc}</p>
-          {project.metrics?.map(m => (
-            <a className="block underline" key={m.scope + m.statistic} href={m.evidenceUrl}>
-              {m.scope} · {m.statistic} {m.value} {m.unit} · {m.conditions} · {m.date}
-            </a>
-          ))}
-          {project.mermaidCode && <Mermaid chart={project.mermaidCode} />}
-          <div className="prose prose-slate dark:prose-invert max-w-none mb-12">
-            <h3 className="text-[#00f3ff] font-mono text-lg mb-4">SYSTEM_ARCHITECTURE_DETAILS</h3>
-            <p className="leading-relaxed text-gray-700 dark:text-gray-300 text-lg">{project.content}</p>
-          </div>
-
-          <div>
-            <h3 className="text-[#00f3ff] font-mono text-lg mb-4">TECH_STACK</h3>
-            <div className="flex flex-wrap gap-3">
-              {project.tech.map((t: string) => (
-                <span key={t} className="px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded text-sm font-mono text-gray-700 dark:text-gray-300 hover:border-black/30 dark:hover:border-white/30 transition-colors cursor-default">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      </div>
+      <aside className="trace"><span className="eyebrow">Illustrative example</span><h3>{study.example}</h3>
+        <ol>{study.trace.map(step => <li key={step}>{step}</li>)}</ol></aside>
+      <h2>Failure handling and limitations</h2><p>{study.failure}</p>
+      {study.sources?.map(([label, file]) => <a className="text-link" key={file} href={p.github + "/blob/main/" + file}>{label}<ExternalLink /></a>)}
+      {p.metrics?.map(m => <p key={m.scope + m.statistic}><a href={m.evidenceUrl}>{m.scope} · {m.statistic} {m.value} {m.unit} · {m.date} · {m.conditions}</a></p>)}
+      <h2>What I learned</h2><p>{study.lesson}</p>
+    </>}
+    {article && <Link className="text-link" href={"/logs/" + article.slug}>{article.title} <ArrowRight /></Link>}
+    <div className="foot"><Link href="/#projects">All projects</Link>
+      {next && <Link className="text-link" href={projectUrl(next)}>Next · {next.title} <ArrowRight /></Link>}
     </div>
-  );
+  </article>;
 }

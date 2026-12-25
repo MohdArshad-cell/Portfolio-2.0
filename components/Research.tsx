@@ -1,18 +1,29 @@
 import { research } from "@/data/profile";
+import SectionTitle from "./SectionTitle";
 
 export default function Research() {
-  return (
-    <section id="research" className="py-24 px-6 bg-[#05060a] text-white">
-      <div className="max-w-6xl mx-auto">
-        <p className="font-mono text-emerald-400 tracking-widest">RESEARCH / ADG 2026</p>
-        <h2 className="mt-4 text-5xl font-black">{research.name}</h2>
-        <article className="mt-8 max-w-3xl border-l-2 border-emerald-400 pl-6 space-y-4 text-gray-300">
-          <h3 className="text-2xl text-white">{research.title}</h3>
-          <p>{research.authors}</p>
-          <p>{research.summary}</p>
-          <p className="text-emerald-300">{research.presentation}</p>
-        </article>
+  return <section className="block-section" id="research">
+    <SectionTitle index="04" label="Research" title={research.name} />
+    <div className="paper">
+      <div>
+        <p className="eyebrow">Conference paper presented</p>
+        <h3>{research.title}</h3>
+        <p>{research.authors}</p>
       </div>
-    </section>
-  );
+      <div>
+        <h4>ADG 2026 conference presentation</h4>
+        <p>{research.presentation}</p>
+        <p>{research.summary}</p>
+        <details>
+          <summary>View research methodology</summary>
+          <ol>
+            <li>Extract narrative sentiment using transformer models and normalize signals across different scales.</li>
+            <li>Use principal component analysis to combine related indicators into a smaller set of dimensions.</li>
+            <li>Use time-series analysis and Granger causality tests to examine whether past observations help predict later changes. Predictive value alone cannot establish cause.</li>
+            <li>Explore conflict scenarios with simulations and compare trajectories through interactive visualizations.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+  </section>;
 }

@@ -13,8 +13,6 @@ export interface Project {
   content: string;
   tech: string[];
   mermaidCode?: string;
-  contribution?: string;
-  decisions?: { decision: string; approach: string; reason: string; tradeOff: string }[];
   labId?: string;
   metrics?: {
     value: number; unit: string; scope: string; statistic: string;
@@ -32,16 +30,17 @@ const projects: Project[] = [
     desc: "Build and tailor résumés, compare skills with job requirements and prepare for interviews.",
     content: "The React interface sends application data to FastAPI. Gemini helps tailor content and identify skill gaps. Jinja2 templates and Tectonic compile the selected content into a PDF. Supabase handles identity and storage, with Stripe for payments.",
     tech: ["React", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "Gemini", "PostgreSQL", "Supabase", "Redis", "LaTeX", "Jinja2", "Tectonic", "Stripe", "Vercel"],
-    mermaidCode: "graph TD; React --> FastAPI --> Gemini; FastAPI --> Supabase; FastAPI --> Jinja2 --> Tectonic --> PDF; FastAPI --> Stripe",
+    mermaidCode: "graph TD; Vercel[React on Vercel] --> FastAPI --> Gemini; FastAPI --> Supabase[Supabase Auth and PostgreSQL]; FastAPI --> Redis; FastAPI --> Jinja2 --> Tectonic --> PDF; FastAPI --> Stripe[Stripe credits]",
   },
   {
-    id: "fusionrag", rank: 2, published: true, caseStudyReady: false,
+    id: "fusionrag", rank: 2, published: true, caseStudyReady: true,
     title: "FusionRAG", kind: "Engineering Prototype", aliases: [],
     github: "https://github.com/MohdArshad-cell/FusionRAG",
     subtitle: "Hybrid document retrieval",
     desc: "Search documents by keyword and semantic similarity, then generate answers with source references.",
     content: "The retrieval pipeline combines BM25 and vector results using reciprocal rank fusion and a cross-encoder reranker.",
-    tech: ["Python", "FastAPI", "ChromaDB", "BM25", "Sentence Transformers", "RAG"],
+    tech: ["Python", "FastAPI", "ChromaDB", "BM25", "Sentence Transformers", "RAG", "AsyncIO", "Docker", "GitHub Actions"],
+    mermaidCode: "graph TD; Documents --> Chunks --> Embeddings --> ChromaDB; Chunks --> BM25; Query --> Cache --> BM25; Cache --> ChromaDB; BM25 --> RRF; ChromaDB --> RRF; RRF --> Reranker --> Confidence --> Answer",
   },
   {
     id: "sentinelledger", rank: 3, published: true, caseStudyReady: true,
@@ -50,8 +49,8 @@ const projects: Project[] = [
     subtitle: "Distributed financial ledger",
     desc: "Coordinate payment requests, fraud evaluation, ledger entries and wallet balances across services.",
     content: "The orchestrator coordinates services through a Saga. Redis locks coordinate concurrent requests. Kafka carries events between services while PostgreSQL stores ledger entries and Redis maintains wallet balances.",
-    tech: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Redis", "Redisson", "Saga"],
-    mermaidCode: "graph TD; Payment --> Orchestrator --> Fraud[Fraud evaluation]; Orchestrator --> Redis; Orchestrator --> Kafka --> Ledger --> PostgreSQL; Kafka --> Wallet --> Redis",
+    tech: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Redis", "Redisson", "Saga", "Gradle"],
+    mermaidCode: "graph TD; Payment --> Orchestrator --> Fraud[Rule-based fraud evaluation]; Orchestrator --> Redis; Orchestrator --> Kafka --> Ledger --> PostgreSQL; Kafka --> Wallet --> Redis",
   },
   {
     id: "flashtix", rank: 4, published: true, caseStudyReady: true,
@@ -60,7 +59,7 @@ const projects: Project[] = [
     subtitle: "Concurrent ticket booking",
     desc: "Coordinate competing bookings for the same ticket with Redis locks and database version checks.",
     content: "A temporary ticket lock coordinates buyers. JPA optimistic locking detects conflicting updates in PostgreSQL. A Lua script checks ownership before releasing the lock. Micrometer records contention and booking duration.",
-    tech: ["Java", "Spring Boot", "PostgreSQL", "JPA", "Redis", "Lua", "Micrometer", "JUnit"],
+    tech: ["Java", "Spring Boot", "PostgreSQL", "JPA", "Redis", "Lua", "Micrometer", "JUnit", "Maven"],
     mermaidCode: "graph TD; Buyer --> API --> Lock[Redis ticket lock]; Lock --> Version[JPA version check] --> PostgreSQL; API --> Release[Lua conditional release]; API --> Micrometer",
   },
   {

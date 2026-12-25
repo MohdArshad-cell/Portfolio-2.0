@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
@@ -43,6 +44,7 @@ export function getSortedLogsData(): LogData[] {
 }
 
 export async function getLogData(slug: string): Promise<LogData> {
+  if (!getSortedLogsData().some(log => log.slug === slug)) notFound();
   const fullPath = path.join(logsDirectory, `${slug}.md`);
   const fileContents = fs.readFileSync(fullPath, 'utf8');
 
