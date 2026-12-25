@@ -1,3 +1,5 @@
+import { profile, experience } from "@/data/profile";
+import { siteOrigin } from "@/data/site";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
@@ -26,8 +28,9 @@ const inter = Inter({
 
 // 1. Keep this for SEO
 export const metadata: Metadata = {
-  title: "Mohd Arshad | Systems Architect",
-  description: "Official terminal of Mohd Arshad. Architecting high-concurrency engines and Multi-Agent AI systems.",
+  metadataBase: new URL(siteOrigin),
+  title: profile.name + " | " + profile.role,
+  description: profile.intro,
 };
 
 // 2. MOVE viewport and themeColor HERE
@@ -45,13 +48,11 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Mohd Arshad",
-    "jobTitle": "Systems Architect",
-    "url": "https://mohdarshad.com", // Replace with real URL later
-    "sameAs": [
-      "https://github.com/mohdarshad-cell",
-      "https://linkedin.com/in/mohdarshad" // Replace with real URL later
-    ]
+    name: profile.name,
+    jobTitle: experience[0].role,
+    worksFor: { "@type": "Organization", name: experience[0].company },
+    url: siteOrigin,
+    sameAs: [profile.github, profile.linkedin],
   };
 
   return (

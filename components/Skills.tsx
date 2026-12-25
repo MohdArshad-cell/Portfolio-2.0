@@ -2,49 +2,30 @@
 import { motion } from "framer-motion";
 import { Server, Brain, Database } from "lucide-react";
 
+import { publishedProjects, projectUrl } from "@/data/projects";
+
+const byTechnology = (technology: string) =>
+  publishedProjects.filter(project => project.tech.includes(technology));
+
 const skills = [
   {
     category: "Distributed Backend Architecture",
     icon: <Server className="text-[#00f3ff]" size={32} />,
-    // Emphasizing SentinelLedger, FlashTix & StreamFlow
-    items: [
-      "Java 21 & Spring Boot 3",
-      "Apache Kafka (Event-Driven & DLQ)",
-      "Redis Redlock & Lua Scripting",
-      "Saga Pattern & Outbox Transactions",
-      "Microservices & gRPC/REST APIs",
-      "Resilience4j (Circuit Breakers)"
-    ],
-    color: "border-[#00f3ff]/40",
+    items: byTechnology("Java"),
+    color: "border-cyan-400/40",
     glow: "shadow-[0_0_20px_rgba(0,243,255,0.1)]"
   },
   {
-    category: "AI Engineering & Computational Models",
-    icon: <Brain className="text-[#7000ff]" size={32} />,
-    // Reflecting ONNX runtime, Gemini LLM & GeoSentinel research
-    items: [
-      "ONNX Runtime (Embedded In-Memory ML)",
-      "Spring AI & Google Gemini API",
-      "Python (NLP, DistilBERT, PCA)",
-      "Statistical Causal Modeling (Granger)",
-      "Vector Search & pgvector",
-      "Asynchronous Worker Pipelines"
-    ],
-    color: "border-[#7000ff]/40",
+    category: "Python & Applied AI",
+    icon: <Brain className="text-violet-400" size={32} />,
+    items: byTechnology("Python"),
+    color: "border-violet-400/40",
     glow: "shadow-[0_0_20px_rgba(112,0,255,0.1)]"
   },
   {
-    category: "Data Integrity & Cloud Infrastructure",
+    category: "Redis & Data Systems",
     icon: <Database className="text-emerald-400" size={32} />,
-    // Emphasizing double-entry ledger, observability & container orchestration
-    items: [
-      "PostgreSQL (Double-Entry Ledger & ACID)",
-      "MongoDB & Redis Caching Patterns",
-      "Docker & Kubernetes (HPA Scaling)",
-      "HikariCP & Database Index Tuning",
-      "Prometheus, Grafana & Zipkin",
-      "CI/CD (GitHub Actions) & Testcontainers"
-    ],
+    items: byTechnology("Redis"),
     color: "border-emerald-400/40",
     glow: "shadow-[0_0_20px_rgba(52,211,153,0.1)]"
   }
@@ -95,11 +76,11 @@ export default function Skills() {
                 
                 <div className="grid grid-cols-1 gap-3">
                   {skill.items.map((item) => (
-                    <div key={item} className="flex items-center gap-3">
+                    <div key={item.id} className="flex items-center gap-3">
                       <div className="h-1 w-1 bg-[#00f3ff]/50 group-hover:bg-[#00f3ff]" />
-                      <span className="text-[13px] font-mono text-gray-400 group-hover:text-gray-100 transition-colors">
-                        {item}
-                      </span>
+                      <a href={projectUrl(item)} className="text-sm text-gray-300 hover:text-cyan-300">
+                        {item.title} · {item.tech.slice(0, 4).join(", ")}
+                      </a>
                     </div>
                   ))}
                 </div>

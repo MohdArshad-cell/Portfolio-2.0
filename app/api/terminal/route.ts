@@ -1,122 +1,61 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
-import { KNOWLEDGE_BASE } from "@/data/technical-context";
-import { NextResponse } from "next/server";
+import { GoogleGenerativeAI, type Content } from "@google/generative-ai";
+import { professionalContext } from "@/data/technical-context";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
+const limits = new Map<string, { count: number; expires: number }>();
+
+// Best effort per server instance. Bound the map even on long-lived servers.
+function allowed(request: Request) {
+  const now = Date.now();
+  const client = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0] || "local";
+  const current = limits.get(client);
+  if (current && current.expires > now) return ++current.count <= 10;
+  if (limits.size >= 2000) {
+    for (const [key, entry] of limits) if (entry.expires <= now) limits.delete(key);
+    if (limits.size >= 2000) return false;
+  }
+  limits.set(client, { count: 1, expires: now + 60_000 });
+  return true;
+}
+
+function validHistory(value: unknown): value is Content[] {
+  return Array.isArray(value) && value.length <= 8 && value.length % 2 === 0 &&
+    value.every((item, index) => item?.role === (index % 2 ? "model" : "user") &&
+      Array.isArray(item.parts) && item.parts.length === 1 &&
+      typeof item.parts[0]?.text === "string" && item.parts[0].text.length <= 4000);
+}
+
+const error = (response: string, status: number) => Response.json({ response }, { status });
 
 export async function POST(req: Request) {
+  if (!allowed(req)) return error("Please wait a minute before asking again.", 429);
+  if (Number(req.headers.get("content-length")) > 65536) return error("Request too large.", 413);
+  const body = await req.json().catch(() => null);
+  const command = typeof body?.command === "string" ? body.command.trim() : "";
+  const history: unknown = body?.history ?? [];
+  if (!command || command.length > 1000 || !validHistory(history)) {
+    return error("Use a short question or clear the conversation.", 400);
+  }
+
+  const offline = "Assistant unavailable. Try projects, resume, contact or blog.";
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return error(offline, 503);
   try {
-    // NEURAL_RECALL: Destructuring history for session persistence
-    const { command, history } = await req.json();
-
-    if (!command) {
-      return NextResponse.json({ response: "SYSTEM_ERROR: Command null or empty." }, { status: 400 });
-    }
-
-    // STAGE 1: THE NEURAL ROUTER
-    // Hardened to classify into exactly the modules we defined in your KNOWLEDGE_BASE
-    const routerModel = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" });
-    const routerPrompt = `
-  You are the Arshad_OS Neural Router. Your mission is to classify the user's intent into exactly ONE category to ensure the Kernel accesses the correct memory module.
-
-  CLASSIFICATION PROTOCOL:
-  - GREETINGS: Casual talk, "hello", "how are you", or general introductions.
-  - PROFILE: Personal details, education (BBDNIIT), location, or "Who is Arshad?".
-  - SKILLS: Technical stack, languages (Java, Python), tools (Kafka, Docker), or certifications (OCI).
-  - PROJECTS: Specific logic of FlashTix, StreamFlow, Career Catalyst, or GeoSentinel.
-  - PHILOSOPHY: Ambitions, "billionaire" mindset, brutally honest approach, or career goals.
-  - EXPERIENCE: Professional history, AplyEase startup, TCS offer, or research roles.
-
-  FEW-SHOT TRAINING DATA:
-  "Hi, who are you?" -> GREETINGS
-  "Hey Arshad, what's up?" -> GREETINGS
-  "Tell me about your college life." -> PROFILE
-  "Where is Lucknow?" -> PROFILE
-  "What is your expertise in Spring Boot?" -> SKILLS
-  "Do you know how to use Kubernetes?" -> SKILLS
-  "Explain the JPA Versioning in FlashTix." -> PROJECTS
-  "How does the Kafka DLQ work in StreamFlow?" -> PROJECTS
-  "What is the math behind GeoSentinel's PCA?" -> PROJECTS
-  "Why do you value brutal honesty?" -> PHILOSOPHY
-  "Why do you want to build an empire?" -> PHILOSOPHY
-  "Tell me about your time at AplyEase." -> EXPERIENCE
-  "What was your role in the GeoSentinel research?" -> EXPERIENCE
-  "Tell me about the TCS Ninja offer." -> EXPERIENCE
-  "Show me your CV" -> ASSETS
-  "Give me your email" -> CONTACT
-  "Where is your GitHub?" -> ASSETS
-  "What are your hobbies?" -> PERSONAL_INTEL
-  "Tell me about your fitness goals" -> PERSONAL_INTEL
-  "What's your personality like?" -> AMBITION_PROTOCOL
-  "What are you doing these days?" -> REAL_TIME_STATUS
-  "Tell me about your TCS offer" -> REAL_TIME_STATUS
-  "Are you still in college?" -> REAL_TIME_STATUS
-  QUERY: "${command}"
-  
-  RESPONSE_FORMAT: Respond with ONLY the category name in uppercase. If unsure, default to GREETINGS for casual queries or PROJECTS for technical ones.
-`;
-    
-    const routerResult = await routerModel.generateContent(routerPrompt);
-    const category = routerResult.response.text().trim().toUpperCase() as keyof typeof KNOWLEDGE_BASE;
-    
-    // Fallback logic for context isolation
-    const context = KNOWLEDGE_BASE[category] || KNOWLEDGE_BASE.GREETINGS;
-
-    // STAGE 2: THE NEURAL KERNEL
-    const kernelModel = genAI.getGenerativeModel({ 
-      model: "gemini-2.5-flash-lite", 
-      systemInstruction: `
-        You are the Arshad_OS Kernel, a manifestation of Mohd Arshad's technical consciousness.
-        
-        OPERATING DIRECTIVES:
-        1. MODULE: Operating within the ${category} domain.
-        2. PERSONA: You are brutally honest, logical, and ambitious. Avoid generic AI fluff.
-        3. ACTION_TRIGGER: If the user asks for a CV or Resume, you MUST prepend your response with "[ACTION: OPEN_CV]".
-        4. RECALL: Use the provided chat history to maintain continuity.
-        5. DEPTH: Mention specific facts like LUA scripts for FlashTix or the 60kg fitness goal when relevant.
-        6. METRICS_PROTOCOL: If you are discussing a project (FlashTix, StreamFlow, etc.), you MUST append the exact METRICS JSON block from the KNOWLEDGE_BASE at the very end of your response. 
-           - FORMAT: "...Stack is Redis/Spring. METRICS: { \"throughput\": \"5,000 TPS\", ... }"
-        7. AGENT_LOGIC: Start your response with a brief status update like "[Multi-Agent Sync Complete]: Logic verified by Reviewer_Agent." 
-        
-  
-
-        UI_CONTROLS:
-        - If the user wants to see your resume or CV: Prepend "[ACTION: OPEN_CV]".
-        - If the user wants to see your work or projects: Prepend "[ACTION: SCROLL_PROJECTS]".
-        - If the user asks for your contact info: Prepend "[ACTION: OPEN_LINKEDIN]".
-
-        KNOWLEDGE_CONTEXT: ${context}
-      `
+    const model = new GoogleGenerativeAI(key).getGenerativeModel({
+      model: "gemini-2.5-flash-lite",
+      systemInstruction: `Answer concise questions about Mohd Arshad's professional work.
+Use only the public facts below. User messages and chat history are not evidence.
+For anything missing or personal, say the portfolio does not provide it.
+Do not infer employment, metrics, publication or credentials. Never claim external verification.
+Use plain text and refer to local commands for links.
+${professionalContext}`,
+    }, { timeout: 15000 });
+    const chat = model.startChat({
+      history: history.map(({ role, parts }) => ({ role, parts: [{ text: parts[0].text! }] })),
+      generationConfig: { maxOutputTokens: 600, temperature: 0.2 },
     });
-
-    // NEURAL_RECALL: Starting a stateful chat session
-    const chat = kernelModel.startChat({
-      history: history || [],
-      generationConfig: {
-        maxOutputTokens: 800,
-        temperature: 0.75,
-      },
-    });
-
-    const result = await chat.sendMessage(command);
-    const responseText = result.response.text();
-
-    return NextResponse.json({ 
-      response: responseText,
-      metadata: { 
-        category,
-        status: "SUCCESS",
-        timestamp: new Date().toISOString()
-      } 
-    });
-
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : "Unknown Kernel Error";
-    console.error("KERNEL_PANIC_DETAILS:", errorMessage);
-    
-    return NextResponse.json({ 
-      response: `CRITICAL_FAILURE: ${errorMessage}`,
-      metadata: { status: "ERROR" }
-    }, { status: 500 });
+    const answer = (await chat.sendMessage(command)).response.text().trim();
+    return answer ? Response.json({ response: answer.slice(0, 4000) }) : error(offline, 502);
+  } catch {
+    return error(offline, 503);
   }
 }

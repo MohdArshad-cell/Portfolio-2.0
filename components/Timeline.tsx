@@ -1,40 +1,15 @@
 "use client";
 import { motion } from "framer-motion";
-import { Award, Briefcase, GraduationCap, CheckCircle } from "lucide-react";
+import { Award, Briefcase, GraduationCap } from "lucide-react";
+import { experience, education, research } from "@/data/profile";
 
 const milestones = [
-  {
-    year: "Oct 2026",
-    title: "Incoming Systems Engineer",
-    subtitle: "Tata Consultancy Services (TCS Digital/Prime)",
-    desc: "Transitioning to enterprise-scale distributed systems and high-availability backend microservices architecture.",
-    icon: <Briefcase size={16} className="text-[#00f3ff]" />,
-    color: "border-[#00f3ff]"
-  },
-  {
-    year: "2026",
-    title: "SentinelLedger & Research",
-    subtitle: "Financial Engines & Computational Simulation",
-    desc: "Engineered 10,000+ RPS append-only ledger systems and published research on causal conflict simulation (GeoSentinel).",
-    icon: <Award size={16} className="text-[#7000ff]" />,
-    color: "border-[#7000ff]"
-  },
-  {
-    year: "2025 — 2026",
-    title: "HireEase & FlashTix",
-    subtitle: "High-Concurrency Architectures & Multi-Agent AI",
-    desc: "Engineered distributed ticketing engines handling 5,000+ RPS with Redis Redlock and deployed multi-agent LLM pipelines.",
-    icon: <CheckCircle size={16} className="text-emerald-400" />,
-    color: "border-emerald-500"
-  },
-  {
-    year: "2022 — 2026",
-    title: "B.Tech Information Technology",
-    subtitle: "BBDNIIT, Lucknow",
-    desc: "Graduated with 7.87/10.0 CGPA. Core focus on Distributed Systems, Operating Systems, Database Internals, and Computer Networks.",
-    icon: <GraduationCap size={16} className="text-pink-400" />,
-    color: "border-pink-500"
-  }
+  { year: experience[0].dates, title: experience[0].role, subtitle: experience[0].company,
+    desc: "Promoted from " + experience[1].role, icon: <Briefcase size={16} /> },
+  { year: "April 2026", title: research.name, subtitle: "Conference Paper Presented",
+    desc: research.presentation, icon: <Award size={16} /> },
+  { year: education.period, title: education.degree, subtitle: education.school,
+    desc: education.university + " · CGPA " + education.grade, icon: <GraduationCap size={16} /> },
 ];
 
 export default function Timeline() {

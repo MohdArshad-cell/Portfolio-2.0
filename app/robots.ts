@@ -1,3 +1,4 @@
+import { siteOrigin } from "@/data/site";
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
@@ -7,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/'],
     },
-    sitemap: 'https://mohdarshad.com/sitemap.xml',
+    sitemap: siteOrigin + "/sitemap.xml",
   };
 }

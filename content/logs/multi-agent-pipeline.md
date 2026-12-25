@@ -1,44 +1,25 @@
 ---
-title: "Building a Multi-Agent AI Pipeline from Scratch"
+title: "Separating résumé drafting from evaluation"
+projectId: "careercatalyst"
 date: "2026-06-15"
-description: "A deep dive into how I engineered the human-in-the-loop resume tailoring pipeline for Career Catalyst."
+description: "A design example for reviewing AI-generated résumé edits against the original document."
 tags: ["AI", "Python", "FastAPI", "LLMs"]
 ---
 
-# The Challenge
+## The problem
 
-When building **Career Catalyst**, the goal wasn't just to generate text. I wanted an AI system that could act like a professional career coach, iteratively refining a resume until it scored above 90 on an ATS (Applicant Tracking System).
+Tailoring a résumé to a job description creates two competing goals. The draft should use relevant language from the job description and stay faithful to the candidate’s actual experience.
 
-Single-shot prompts to an LLM usually result in generic, robotic-sounding text. The solution? A **Multi-Agent Pipeline**.
+## An example review loop
 
-## The Architecture
+This example illustrates a design choice for a résumé tool like **Career Catalyst**. The roles below describe processing steps and can share a model.
 
-I architected a 3-agent loop using Python and FastAPI, interfacing with Google's Gemini 1.5 Pro model. 
+1. Draft a revision using the original résumé and the target role.
+2. Compare each new claim with the candidate’s source material. Flag unsupported details and missing evidence.
+3. Revise flagged passages and evaluate the revised draft again. Limit retries and send unresolved questions to the user.
 
-1. **The Tailor Agent:** Takes the base resume and the target Job Description, rewriting the bullet points to align with the required skills.
-2. **The Evaluator Agent:** Acts as an aggressive ATS parser. It reviews the Tailor's output, scoring it from 0-100 and highlighting missing keywords.
-3. **The Optimizer Agent:** Takes the Evaluator's critique and refines the draft again.
+For example, if a job lists Kafka but the candidate only mentions asynchronous messaging, ask which system they used. Adding Kafka automatically would turn a keyword match into a claim the candidate may be unable to support.
 
-```python
-# The Core Loop Logic
-async def run_agent_loop(resume_data, job_description):
-    draft = await tailor_agent.generate(resume_data, job_description)
-    score = 0
-    iteration = 0
-    
-    while score < 90 and iteration < 3:
-        evaluation = await evaluator_agent.score(draft, job_description)
-        score = evaluation.score
-        
-        if score < 90:
-            draft = await optimizer_agent.refine(draft, evaluation.feedback)
-        iteration += 1
-        
-    return draft
-```
+## What a score means
 
-## Why This Matters
-
-This architecture decouple the generation from the evaluation. It prevents hallucination by having the Evaluator Agent strictly check against the original facts in the user's base resume.
-
-The result is a highly tailored, ATS-compliant resume that still sounds authentically human.
+An internal rubric can help prioritize edits. Its score cannot predict how an employer’s screening software will rank the application. Let the candidate review changes before exporting the final PDF.

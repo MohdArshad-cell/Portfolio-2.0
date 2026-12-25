@@ -1,43 +1,26 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Terminal as TerminalIcon, Zap, Command, Loader2, Bot, Activity } from "lucide-react";
+import { X, Terminal as TerminalIcon, Zap, Command, Activity } from "lucide-react";
 import { playKeystrokeSound, playBootSound } from "@/lib/audio";
 
-interface Metrics {
-  throughput?: string;
-  latency?: string;
-  p99_latency?: string;
-  concurrency_limit?: string;
-  uptime?: string;
-  iteration_speed?: string;
-  agent_nodes?: string;
-  success_rate?: string;
-  data_ingestion?: string;
-  analysis_window?: string;
-  accuracy?: string;
-  stack: string;
-}
+import { findProjects, projectUrl } from "@/data/projects";
+import { profile } from "@/data/profile";
+
+type Message = { role: string; text: string; links?: { label: string; href: string }[] };
 
 export default function Terminal() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isThinking, setIsThinking] = useState(false);
-  const [, setActiveMetrics] = useState<Metrics | null>(null);
+  const pending = useRef<AbortController | null>(null);
   
-  // TERMINAL HISTORY & EASTER EGGS
+  // TERMINAL HISTORY
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
-  const [matrixMode, setMatrixMode] = useState(false);
-  const [crashMode, setCrashMode] = useState(false);
   
-  // MULTI-AGENT STATE
-  const [isDelegating, setIsDelegating] = useState(false);
-  const [currentAgent, setCurrentAgent] = useState("");
-  const [completedAgents, setCompletedAgents] = useState<string[]>([]);
-
   const [chatHistory, setChatHistory] = useState<{ role: 'user' | 'model', parts: { text: string }[] }[]>([]);
-  const [displayHistory, setDisplayHistory] = useState([
+  const [displayHistory, setDisplayHistory] = useState<Message[]>([
     { role: "system", text: "ARSHAD_OS [Version 1.2.0.442]" },
     { role: "system", text: "(c) Arshad Systems. All architectural protocols active." },
     { role: "system", text: "Type 'help' for available commands." },
@@ -47,7 +30,7 @@ export default function Terminal() {
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [displayHistory, isThinking, isDelegating, currentAgent, completedAgents]);
+  }, [displayHistory, isThinking]);
 
   // Global Keyboard Shortcuts
   useEffect(() => {
@@ -63,34 +46,6 @@ export default function Terminal() {
     window.addEventListener('keydown', handleGlobalKeyDown);
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
   }, []);
-
-  // Updated Regex for ES2020 compatibility
-  const extractMetrics = (text: string): Metrics | null => {
-    const match = text.match(/METRICS:\s*({[\s\S]*?})/);
-    if (match) {
-      try { return JSON.parse(match[1]); } catch { return null; }
-    }
-    return null;
-  };
-
-  // Simulation of the Multi-Agent Loop
-  const simulateMultiAgentWork = async () => {
-    const agents = [
-      "Analyst_Agent: Scanning query intent...",
-      "Architect_Agent: Retrieving technical context...",
-      "Logic_Agent: Cross-referencing 2026 milestones...",
-      "Reviewer_Agent: Validating response integrity..."
-    ];
-    setIsDelegating(true);
-    setCompletedAgents([]);
-    for (const agent of agents) {
-      setCurrentAgent(agent);
-      await new Promise(resolve => setTimeout(resolve, 600));
-      setCompletedAgents(prev => [...prev, agent]);
-    }
-    setCurrentAgent("");
-    setIsDelegating(false);
-  };
 
   const handleCommand = async (e: React.KeyboardEvent) => {
     if (e.key === "ArrowUp") {
@@ -126,101 +81,59 @@ export default function Terminal() {
       // Local Commands Interception
       const lowerCmd = cmd.toLowerCase();
       
+      const reply = (text: string, links?: Message["links"]) =>
+        setDisplayHistory(prev => [...prev, { role: "system", text, links }]);
       if (lowerCmd === "clear") {
+        pending.current?.abort();
+        pending.current = null;
+        setIsThinking(false);
         setDisplayHistory([]);
+        setCommandHistory([]);
+        setChatHistory([]);
         return;
       }
-      
-      if (lowerCmd === "help") {
-        setDisplayHistory(prev => [...prev, { 
-          role: "system", 
-          text: "AVAILABLE COMMANDS:\n  help      - Show this menu\n  clear     - Clear terminal history\n  projects  - List active deployment architectures\n  resume    - Download technical CV\n  history   - View command history\n  matrix    - [CLASSIFIED]\n\nOr just type naturally to query the AI kernel."
-        }]);
-        return;
+      if (lowerCmd === "help") return reply("projects [keyword] · resume · contact · blog · history · clear");
+      if (lowerCmd === "history") return reply(commandHistory.join("\n") || "History empty.");
+      if (lowerCmd === "resume" || lowerCmd === "cv") return reply("Résumé", [{ label: "Open PDF", href: profile.resume }]);
+      if (lowerCmd === "contact") return reply(profile.location, [
+        { label: profile.email, href: "mailto:" + profile.email },
+        { label: "LinkedIn", href: profile.linkedin },
+        { label: "GitHub", href: profile.github },
+      ]);
+      if (lowerCmd === "blog") return reply("Articles", [{ label: "Engineering blog", href: "/logs" }]);
+      if (/^projects( |$)/.test(lowerCmd)) {
+        const matches = findProjects(lowerCmd.slice(8));
+        return reply(matches.length ? "Selected work" : "No matching projects.", matches.map(p => ({
+          label: (p.rank <= 4 ? "Featured" : "Additional") + " · " + p.title,
+          href: projectUrl(p),
+        })));
       }
-
-      if (lowerCmd === "projects") {
-        setDisplayHistory(prev => [...prev, { 
-          role: "system", 
-          text: "ACTIVE DEPLOYMENTS:\n  1. Career Catalyst [AI Pipeline]\n  2. FlashTix [High-Concurrency]\n  3. StreamFlow [Event Streaming]\n\nNavigate to the System_Architecture section to view blueprints."
-        }]);
-        return;
-      }
-
-      if (lowerCmd === "resume") {
-        window.open("/asset/ARSHAD.pdf", '_blank');
-        setDisplayHistory(prev => [...prev, { role: "system", text: "DOWNLOADING PROTOCOL_CV.PDF..." }]);
-        return;
-      }
-
-      if (lowerCmd === "history") {
-        setDisplayHistory(prev => [...prev, { 
-          role: "system", 
-          text: commandHistory.length > 0 ? commandHistory.map((c, i) => `${i + 1}  ${c}`).join('\n') : "History empty."
-        }]);
-        return;
-      }
-
-      if (lowerCmd === "matrix") {
-        setMatrixMode(true);
-        setDisplayHistory(prev => [...prev, { role: "system", text: "WAKE UP, NEO..." }]);
-        setTimeout(() => setMatrixMode(false), 5000);
-        return;
-      }
-
-      if (lowerCmd === "sudo rm -rf /") {
-        setCrashMode(true);
-        setDisplayHistory(prev => [...prev, { role: "system", text: "FATAL ERROR: ROOT PARTITION DELETED.\nINITIATING KERNEL PANIC..." }]);
-        setTimeout(() => {
-          setCrashMode(false);
-          setDisplayHistory([{ role: "system", text: "SYSTEM REBOOT SUCCESSFUL. NICE TRY." }]);
-        }, 4000);
-        return;
-      }
-
-      // Start Multi-Agent Handshake
+      if (pending.current) return reply("Type clear to cancel the current question.");
+      const controller = new AbortController();
+      pending.current = controller;
       setIsThinking(true);
-      await simulateMultiAgentWork();
-
       try {
         const res = await fetch("/api/terminal", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ command: cmd, history: chatHistory }),
+          body: JSON.stringify({ command: cmd, history: chatHistory.slice(-8) }),
+          signal: controller.signal,
         });
-        
         const data = await res.json();
-        const rawResponse = data.response;
-
-        // ACTION_TRIGGERS
-        if (rawResponse.includes("[ACTION: OPEN_CV]")) {
-          window.open("/asset/ARSHAD.pdf", '_blank');
-        }
-
-        const metrics = extractMetrics(rawResponse);
-        setActiveMetrics(metrics);
-
-        const displayResponse = rawResponse
-          .replace(/\[ACTION: .*?\]/g, "")
-          .replace(/METRICS:\s*{[\s\S]*?}/, "")
-          .trim();
-
-        setDisplayHistory(prev => [
-          ...prev, 
-          { role: "system", text: `[ROUTING_SUCCESS]: ${data.metadata.category} MODULE_ENGAGED` },
-          { role: "kernel", text: displayResponse }
+        if (controller.signal.aborted) return;
+        reply(data.response);
+        if (res.ok) setChatHistory(prev => [
+          ...prev.slice(-6),
+          { role: "user", parts: [{ text: cmd }] },
+          { role: "model", parts: [{ text: data.response }] },
         ]);
-
-        setChatHistory(prev => [
-          ...prev,
-          { role: 'user', parts: [{ text: cmd }] },
-          { role: 'model', parts: [{ text: displayResponse }] }
-        ]);
-
       } catch {
-        setDisplayHistory(prev => [...prev, { role: "error", text: "CRITICAL_CONNECTION_FAILURE: Kernel offline." }]);
+        if (!controller.signal.aborted) reply("Connection unavailable. Type help for local commands.");
       } finally {
-        setIsThinking(false);
+        if (pending.current === controller) {
+          pending.current = null;
+          setIsThinking(false);
+        }
       }
     }
   };
@@ -256,39 +169,11 @@ export default function Terminal() {
               initial={{ opacity: 0, scale: 0.9, rotateX: 10 }}
               animate={{ opacity: 1, scale: 1, rotateX: 0 }}
               exit={{ opacity: 0, scale: 0.9, rotateX: 10 }}
-              className={`relative w-full max-w-5xl h-[85vh] bg-[#05060a]/95 border ${crashMode ? 'border-red-500 ring-red-500 animate-shake' : 'border-white/10 ring-white/5'} shadow-[0_0_100px_rgba(0,0,0,1)] flex flex-col font-mono rounded-none overflow-hidden backdrop-blur-3xl pointer-events-auto ring-1 transition-all duration-100`}
+              className={`relative w-full max-w-5xl h-[85vh] bg-[#05060a]/95 border border-white/10 ring-white/5 shadow-[0_0_100px_rgba(0,0,0,1)] flex flex-col font-mono rounded-none overflow-hidden backdrop-blur-3xl pointer-events-auto ring-1 transition-all duration-100`}
             >
               {/* Scanline Overlay Layer */}
               <div className="absolute inset-0 pointer-events-none opacity-[0.05] z-50 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_4px,4px_100%]" />
               
-              {/* Matrix Easter Egg Overlay */}
-              <AnimatePresence>
-                {matrixMode && (
-                  <motion.div 
-                    initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                    className="absolute inset-0 z-40 bg-black/80 pointer-events-none overflow-hidden flex flex-wrap text-emerald-500 font-mono text-xs opacity-50"
-                  >
-                    {Array.from({length: 200}).map((_, i) => (
-                      <span key={i} className="animate-pulse" style={{animationDelay: `${Math.random() * 2}s`, marginLeft: `${Math.random() * 10}px`}}>
-                        {String.fromCharCode(33 + Math.random() * 94)}
-                      </span>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {/* Crash Mode Overlay */}
-              <AnimatePresence>
-                {crashMode && (
-                  <motion.div 
-                    initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                    className="absolute inset-0 z-40 bg-red-900/90 pointer-events-none flex items-center justify-center text-white font-black text-4xl animate-pulse"
-                  >
-                    KERNEL PANIC
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
               {/* 3. HEADER: High-Contrast Industrial Header */}
               <div className="flex items-center justify-between px-8 py-5 bg-white/5 border-b border-white/10">
                 <div className="flex items-center gap-10">
@@ -303,7 +188,7 @@ export default function Terminal() {
                     </div>
                     <div className="flex flex-col">
                       <span className="text-[8px] uppercase font-bold text-gray-600">Auth_Status</span>
-                      <span className="text-[10px] text-[#00f3ff] font-bold">ROOT_ACCESS</span>
+                      <span className="text-[10px] text-[#00f3ff] font-bold">VISITOR</span>
                     </div>
                   </div>
                 </div>
@@ -316,7 +201,7 @@ export default function Terminal() {
                   <Activity size={18} className="text-[#00f3ff]/40 mb-12" />
                   <div className="flex-1 flex flex-col justify-around text-[9px] text-gray-600 font-black tracking-widest [writing-mode:vertical-lr] rotate-180">
                     <span>SECTOR_07_ACTIVE</span>
-                    <span className="text-[#00f3ff]/30">ENCRYPTION_AES_256</span>
+                    <span className="text-[#00f3ff]/30">PORTFOLIO</span>
                     <span>SIGNAL_STRENGTH_MAX</span>
                   </div>
                 </div>
@@ -335,7 +220,7 @@ export default function Terminal() {
                         {msg.role === 'user' ? (
                           <><span>User_Auth_Session</span><Command size={10} /></>
                         ) : (
-                          <><TerminalIcon size={10} /><span>Kernel_Response_014</span></>
+                          <><TerminalIcon size={10} /><span>Portfolio</span></>
                         )}
                       </div>
 
@@ -346,56 +231,16 @@ export default function Terminal() {
                       } shadow-lg backdrop-blur-sm`}>
                         <span className="whitespace-pre-wrap leading-relaxed text-sm font-medium tracking-tight">
                           {msg.text}
+                          {msg.links?.map(link => (
+                            <a className="block underline break-all" key={link.href} href={link.href}>{link.label}</a>
+                          ))}
                         </span>
                       </div>
                     </motion.div>
                   ))}
 
-                  {/* Multi-Agent Delegation Feed */}
                   <AnimatePresence>
-                    {(isDelegating || (isThinking && completedAgents.length > 0)) && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0 }}
-                        className="max-w-[85%] space-y-1"
-                      >
-                        <div className="flex items-center gap-3 mb-3 text-[9px] font-black uppercase tracking-widest text-[#7000ff]/60">
-                          <Bot size={10} />
-                          <span>Multi_Agent_Handshake</span>
-                        </div>
-                        <div className="p-5 rounded-none border border-[#7000ff]/20 bg-[#7000ff]/5 backdrop-blur-sm space-y-2">
-                          {completedAgents.map((agent, idx) => (
-                            <motion.div
-                              key={`agent-done-${idx}`}
-                              initial={{ opacity: 0, x: -15 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ duration: 0.3 }}
-                              className="flex items-center gap-3 text-xs"
-                            >
-                              <span className="text-emerald-400 text-[10px]">✓</span>
-                              <span className="text-gray-400 font-medium tracking-tight">{agent}</span>
-                            </motion.div>
-                          ))}
-                          {isDelegating && currentAgent && !completedAgents.includes(currentAgent) && (
-                            <motion.div
-                              key={`agent-active-${currentAgent}`}
-                              initial={{ opacity: 0, x: -15 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              className="flex items-center gap-3 text-xs"
-                            >
-                              <Loader2 size={10} className="text-[#7000ff] animate-spin" />
-                              <span className="text-[#7000ff] font-bold tracking-tight">{currentAgent}</span>
-                            </motion.div>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  {/* Thinking / API Call Indicator */}
-                  <AnimatePresence>
-                    {isThinking && !isDelegating && (
+                    {isThinking && (
                       <motion.div
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -426,7 +271,7 @@ export default function Terminal() {
               <div className={`p-8 bg-black/60 border-t border-white/10 flex items-center gap-6 transition-opacity ${isThinking ? 'opacity-50' : 'opacity-100'}`}>
                 <div className="flex items-center gap-3 text-[#00f3ff]">
                   <span className={`text-xs font-black px-2 py-1 ${isThinking ? 'bg-yellow-500/10 text-yellow-500' : 'bg-[#00f3ff]/10'}`}>
-                    {isThinking ? 'BUSY' : 'ADMIN'}
+                    {isThinking ? 'BUSY' : 'GUEST'}
                   </span>
                   <span className="text-sm font-black tracking-widest">~$</span>
                 </div>
@@ -440,9 +285,9 @@ export default function Terminal() {
                     }
                   }} 
                   onKeyDown={handleCommand}
-                  disabled={isThinking}
+                  maxLength={1000}
                   className="flex-1 bg-transparent border-none outline-none text-white placeholder-gray-700 text-sm font-bold tracking-widest focus:ring-0 disabled:cursor-not-allowed"
-                  placeholder={isThinking ? 'PROCESSING_REQUEST...' : 'EXECUTE COMMAND OR QUERY...'}
+                  placeholder={isThinking ? 'Type clear to cancel' : 'EXECUTE COMMAND OR QUERY...'}
                 />
               </div>
             </motion.div>

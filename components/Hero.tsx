@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { profile, experience } from "@/data/profile";
 import Typed from "typed.js";
 import { Github, FileText, Server, Brain, ShieldCheck, Activity } from "lucide-react"; 
 import { motion } from "framer-motion";
@@ -54,7 +55,7 @@ export default function Hero() {
               System_Status: Online
             </div>
             <div className="text-gray-600 font-mono text-[10px] uppercase tracking-widest hidden sm:block">
-              Node: LKO_V1.1_MARCH_2026
+              Node: {profile.location}
             </div>
           </div>
 
@@ -73,15 +74,13 @@ export default function Hero() {
 </div>
 
           <p className="text-gray-400 leading-relaxed text-base md:text-lg max-w-xl mb-12 font-medium">
-            Backend Architect focused on building the high-frequency systems of the next decade. 
-            Currently transitioning to <span className="text-white font-bold">TCS</span> while scaling 
-            <span className="text-[#00f3ff]"> HireEase</span> and researching 
-            <span className="text-white"> GeoSentinel</span> AI frameworks.
+            <strong className="block text-white mb-2">{profile.role}</strong>
+            {profile.intro} Currently at {experience[0].company}.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-6 font-mono text-xs font-black tracking-widest">
             <a 
-              href="https://github.com/MohdArshad-cell" 
+              href={profile.github}
               target="_blank" 
               className="flex items-center justify-center gap-3 px-8 py-4 bg-[#00f3ff] text-black hover:bg-[#00f3ff]/80 transition-all rounded-none shadow-[0_0_20px_rgba(0,243,255,0.3)]"
             >
@@ -90,7 +89,7 @@ export default function Hero() {
             </a>
 
             <a 
-              href="/asset/ARSHAD.pdf" 
+              href={profile.resume}
               target="_blank"
               className="flex items-center justify-center gap-3 px-8 py-4 border border-white/10 text-white hover:border-[#7000ff] hover:text-[#7000ff] transition-all rounded-none bg-white/5"
             >
@@ -126,30 +125,26 @@ export default function Hero() {
                <div className="bg-black/40 p-5 border border-white/5 hover:border-[#00f3ff]/30 transition-all group">
                   <div className="flex items-center justify-between mb-4">
                     <Server className="text-gray-500 group-hover:text-[#00f3ff]" size={20}/>
-                    <span className="text-[10px] font-mono text-[#00f3ff]/60">98% Load_Capacity</span>
+                    <span className="text-[10px] font-mono text-[#00f3ff]/60">Backend</span>
                   </div>
                   <div className="text-xs font-mono text-black dark:text-white mb-2 tracking-tight">Backend_Engine: Java/Kafka/Redis</div>
-                  <div className="h-[2px] w-full bg-white/5">
-                    <motion.div initial={{ width: 0 }} animate={{ width: "95%" }} transition={{ duration: 1.5 }} className="h-full bg-[#00f3ff]" />
-                  </div>
+
                </div>
                
                <div className="bg-black/40 p-5 border border-white/5 hover:border-[#7000ff]/30 transition-all group">
                   <div className="flex items-center justify-between mb-4">
                     <Brain className="text-gray-500 group-hover:text-[#7000ff]" size={20}/>
-                    <span className="text-[10px] font-mono text-[#7000ff]/60">RAG_Sync: Active</span>
+                    <span className="text-[10px] font-mono text-[#7000ff]/60">Applied AI</span>
                   </div>
                   <div className="text-xs font-mono text-white mb-2 tracking-tight">Neural_Intelligence: Multi-Agent</div>
-                  <div className="h-[2px] w-full bg-white/5">
-                    <motion.div initial={{ width: 0 }} animate={{ width: "88%" }} transition={{ duration: 1.5, delay: 0.2 }} className="h-full bg-[#7000ff]" />
-                  </div>
+
                </div>
 
                <div className="bg-black/40 p-5 border border-white/5 flex items-center gap-4">
                   <Activity size={18} className="text-emerald-400 animate-pulse" />
                   <div className="flex flex-col">
                     <span className="text-[9px] text-gray-500 uppercase font-black">Current_Mission</span>
-                    <span className="text-[11px] text-white font-mono uppercase tracking-tighter">Plotting. | TCS_Xplore_2026</span>
+                    <span className="text-[11px] text-white font-mono uppercase tracking-tighter">{experience[0].role} · {experience[0].company}</span>
                   </div>
                </div>
             </div>

@@ -8,6 +8,7 @@ const logsDirectory = path.join(process.cwd(), 'content/logs');
 
 export interface LogData {
   slug: string;
+  projectId?: string;
   title: string;
   date: string;
   description: string;
@@ -18,7 +19,7 @@ export interface LogData {
 export function getSortedLogsData(): LogData[] {
   if (!fs.existsSync(logsDirectory)) return [];
   
-  const fileNames = fs.readdirSync(logsDirectory);
+  const fileNames = fs.readdirSync(logsDirectory).filter(name => name.endsWith(".md"));
   const allLogsData = fileNames.map((fileName) => {
     const slug = fileName.replace(/\.md$/, '');
     const fullPath = path.join(logsDirectory, fileName);

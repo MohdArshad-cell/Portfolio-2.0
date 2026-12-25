@@ -1,12 +1,11 @@
 "use client";
 import { useState, useEffect } from "react";
-import { MapPin, Globe, Activity, Command, Volume2, VolumeX, Sun, Moon } from "lucide-react";
+import { MapPin, Command, Volume2, VolumeX, Sun, Moon } from "lucide-react";
+import { profile } from "@/data/profile";
 import { isMuted, setMuted } from "@/lib/audio";
 import { useTheme } from "next-themes";
 
 export default function StatusBar() {
-  const [location, setLocation] = useState("SCANNING_NODES...");
-  const [ip, setIp] = useState("0.0.0.0");
   const [time, setTime] = useState("");
   const [muted, setMutedState] = useState(isMuted);
   const [glitchMode, setGlitchMode] = useState(false);
@@ -33,24 +32,7 @@ export default function StatusBar() {
     updateTime();
     const interval = setInterval(updateTime, 1000);
 
-    const fetchIntel = async () => {
-      try {
-        const res = await fetch('/api/location'); 
-        const data = await res.json();
-        
-        if (data.success !== false) {
-          setLocation(`${data.city}, ${data.country_code}`);
-          setIp(data.ip);
-        } else {
-          setLocation("ANONYMOUS_NODE");
-        }
-      } catch (err) {
-        setLocation("OFFLINE_MODE");
-        console.error("SYS_INTEL_FAILURE:", err);
-      }
-    };
 
-    fetchIntel();
     
     // Konami Code & Theme Toggle Listener
     let konamiIndex = 0;
@@ -105,16 +87,6 @@ export default function StatusBar() {
           <span className="sm:hidden">ACTIVE</span>
         </div>
         
-        <div className="hidden lg:flex items-center gap-2 border-l border-white/10 pl-6 group cursor-crosshair">
-          <Globe size={11} className="group-hover:text-[#00f3ff] transition-colors" />
-          <span className="group-hover:text-white transition-colors">REMOTE_IP: <span className="text-gray-400">{ip}</span></span>
-        </div>
-
-        <div className="hidden xl:flex items-center gap-2 border-l border-white/10 pl-6">
-          <Activity size={11} className="text-emerald-500" />
-          <span>PKT_LOSS: 0%</span>
-        </div>
-        
         <button 
           className="flex items-center gap-2 border-l border-white/10 pl-6 cursor-pointer hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00f3ff]" 
           onClick={toggleMute}
@@ -145,7 +117,7 @@ export default function StatusBar() {
 
         <div className="flex items-center gap-2 text-white group cursor-default border-l border-white/10 pl-4 md:pl-0 md:border-none">
           <MapPin size={11} className="text-emerald-400 group-hover:animate-bounce" />
-          <span className="tracking-[0.2em]">{location}</span>
+          <span className="tracking-[0.2em]">{profile.location}</span>
         </div>
         
         <div className="flex items-center gap-3 border-l border-white/10 pl-8 text-[#00f3ff] font-bold min-w-[100px] justify-end">

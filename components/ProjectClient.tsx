@@ -1,25 +1,9 @@
 "use client";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowLeft, Github, Cpu, Database, Server, Bot, Layers, Zap } from "lucide-react";
-import Zoom from "react-medium-image-zoom";
-import "react-medium-image-zoom/dist/styles.css";
+import { ArrowLeft, Github } from "lucide-react";
 import Mermaid from "@/components/Mermaid";
-
-interface ProjectData {
-  title: string;
-  subtitle: string;
-  github: string;
-  stats: {
-    performance: string;
-    latency: string;
-    scale: string;
-  };
-  mermaidCode?: string;
-  image?: string;
-  content: string;
-  tech: string[];
-}
+import type { Project as ProjectData } from "@/data/projects";
 
 export default function ProjectClient({ project, id }: { project: ProjectData, id: string }) {
   if (!project) return (
@@ -60,45 +44,13 @@ export default function ProjectClient({ project, id }: { project: ProjectData, i
             </a>
           </div>
 
-          {/* Stats Grid */}
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            <div className="p-4 bg-white dark:bg-[#0b0d17] rounded border border-black/5 dark:border-white/5 hover:border-[#7000ff]/50 transition-colors group">
-              {id === 'careercatalyst' ? <Bot className="text-[#7000ff] mb-2 group-hover:scale-110 transition-transform" /> : <Cpu className="text-[#7000ff] mb-2 group-hover:scale-110 transition-transform" />}
-              <div className="text-xl font-bold text-gray-900 dark:text-white">{project.stats.performance}</div>
-              <div className="text-[10px] font-mono text-gray-500">ARCHITECTURE / THROUGHPUT</div>
-            </div>
-            <div className="p-4 bg-white dark:bg-[#0b0d17] rounded border border-black/5 dark:border-white/5 hover:border-green-400/50 transition-colors group">
-              {id === 'careercatalyst' ? <Layers className="text-green-400 mb-2 group-hover:scale-110 transition-transform" /> : <Server className="text-green-400 mb-2 group-hover:scale-110 transition-transform" />}
-              <div className="text-xl font-bold text-gray-900 dark:text-white">{project.stats.latency}</div>
-              <div className="text-[10px] font-mono text-gray-500">LATENCY / DESIGN</div>
-            </div>
-            <div className="p-4 bg-white dark:bg-[#0b0d17] rounded border border-black/5 dark:border-white/5 hover:border-[#00f3ff]/50 transition-colors group">
-              {id === 'careercatalyst' ? <Zap className="text-[#00f3ff] mb-2 group-hover:scale-110 transition-transform" /> : <Database className="text-[#00f3ff] mb-2 group-hover:scale-110 transition-transform" />}
-              <div className="text-xl font-bold text-gray-900 dark:text-white">{project.stats.scale}</div>
-              <div className="text-[10px] font-mono text-gray-500">KEY METRIC</div>
-            </div>
-          </div>
-
-          {/* --- ZOOMABLE ARCHITECTURE DIAGRAM --- */}
-          <div className="mb-12">
-            <h3 className="text-[#00f3ff] font-mono text-lg mb-4">BLUEPRINT_VISUALIZATION</h3>
-            <div className="border border-black/10 dark:border-white/10 rounded-xl overflow-hidden bg-gray-50 dark:bg-[#05060a] p-6 relative">
-              {project.mermaidCode ? (
-                <Mermaid chart={project.mermaidCode} />
-              ) : (
-                <Zoom>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src={project.image} 
-                    alt="System Architecture" 
-                    className="w-full object-cover rounded-lg hover:opacity-90 transition-opacity cursor-zoom-in"
-                  />
-                </Zoom>
-              )}
-              <p className="text-center text-[10px] font-mono text-gray-500 mt-4 uppercase tracking-[0.2em]">INTERACTIVE_SYSTEM_GRAPH_RENDERED</p>
-            </div>
-          </div>
-
+          <p className="mb-6">{project.desc}</p>
+          {project.metrics?.map(m => (
+            <a className="block underline" key={m.scope + m.statistic} href={m.evidenceUrl}>
+              {m.scope} · {m.statistic} {m.value} {m.unit} · {m.conditions} · {m.date}
+            </a>
+          ))}
+          {project.mermaidCode && <Mermaid chart={project.mermaidCode} />}
           <div className="prose prose-slate dark:prose-invert max-w-none mb-12">
             <h3 className="text-[#00f3ff] font-mono text-lg mb-4">SYSTEM_ARCHITECTURE_DETAILS</h3>
             <p className="leading-relaxed text-gray-700 dark:text-gray-300 text-lg">{project.content}</p>

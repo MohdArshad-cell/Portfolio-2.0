@@ -1,4 +1,5 @@
 "use client";
+import { profile } from "@/data/profile";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Linkedin, Github, ShieldCheck, Copy, CheckCircle2 } from "lucide-react";
@@ -8,7 +9,7 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("arshadmohd8574@gmail.com");
+    navigator.clipboard.writeText(profile.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -39,18 +40,17 @@ export default function Contact() {
           </h2>
           
           <p className="text-gray-400 max-w-2xl mx-auto mb-16 text-base md:text-lg leading-relaxed font-medium">
-            Currently navigating the <span className="text-white">Post-Offer Transition Phase</span>. I am open to discussing high-concurrency systems, 
-            autonomous AI pipelines, or technical collaborations for late 2026.
+            {profile.invitation}
           </p>
 
           {/* Core Call-To-Action */}
           <div className="flex flex-col md:flex-row justify-center items-center gap-6 mb-16">
             <a 
-              href="mailto:arshadmohd8574@gmail.com" 
+              href={"mailto:" + profile.email}
               className="group relative px-10 py-5 bg-[#00f3ff] text-black font-black uppercase tracking-widest text-xs flex items-center gap-4 transition-all hover:bg-white overflow-hidden shadow-[0_0_30px_rgba(0,243,255,0.2)] w-full md:w-auto justify-center"
             >
               <Mail size={16} />
-              <span>SEND_ENCRYPTED_PACKET</span>
+              <span>Email me</span>
               <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
             </a>
 
@@ -63,21 +63,10 @@ export default function Contact() {
             </button>
           </div>
 
-          {/* Availability Status */}
-          <div className="flex justify-center mb-20">
-            <div className="flex items-center gap-3 px-6 py-3 border border-white/10 bg-white/5 rounded-full">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-              </span>
-              <span className="text-xs font-mono text-gray-300 uppercase tracking-widest">Status: Open for Q4 2026 Collaborations</span>
-            </div>
-          </div>
-
           {/* Social Cluster */}
           <div className="flex justify-center gap-10 text-gray-500 mb-20">
             <a 
-              href="https://github.com/MohdArshad-cell" 
+              href={profile.github}
               target="_blank" 
               rel="noopener noreferrer" 
               aria-label="Access Codebase Repository"
@@ -86,7 +75,7 @@ export default function Contact() {
               <Github size={28} />
             </a>
             <a 
-              href="https://www.linkedin.com/in/mohd-arshad-156227314" 
+              href={profile.linkedin}
               target="_blank" 
               rel="noopener noreferrer" 
               aria-label="Establish Professional Uplink"
