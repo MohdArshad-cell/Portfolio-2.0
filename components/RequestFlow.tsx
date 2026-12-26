@@ -15,9 +15,12 @@ export default function RequestFlow() {
   const [active, choose] = useState(0);
   const [, explanation, id, title] = nodes[active];
   return <>
-    <button className="text-link explore" onClick={switchMode}>
-      {developer ? "Return to recruiter view" : "Explore engineering details"} →
-    </button>
+    <div className="actions explore">
+      <button className="text-link" onClick={switchMode}>
+        {developer ? "Return to recruiter view" : "Explore engineering details"} →
+      </button>
+      <Link className="text-link" href="/compare">Compare a job description →</Link>
+    </div>
     {developer && <div className="request-flow">
       <div className="filters" role="group" aria-label="Explore backend components">
         {nodes.map(([label], i) => <button key={label} aria-pressed={i === active} onClick={() => choose(i)}>{label}</button>)}

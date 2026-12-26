@@ -102,7 +102,9 @@ export default function Terminal({ onClose, posts = [] }: { posts?: Article[]; o
       setChatHistory([]);
       return;
     }
-    if (lowerCmd === "help") return reply("projects [keyword] · resume · contact · blog · lab · research · experience · history · clear");
+    if (lowerCmd === "help") return reply("projects [keyword] · resume · contact · blog · lab · research · experience · compare · history · clear");
+    if (["compare","job description","compare a job description"].includes(lowerCmd))
+      return reply("Use the private comparison page for role requirements.", [{label:"Compare a job description",href:"/compare"}]);
     if (lowerCmd === "history") return reply(commandHistory.join("\n") || "History empty.");
     if (lowerCmd === "resume" || lowerCmd === "cv") return reply("Résumé", [actions.resume]);
     if (lowerCmd === "research" || lowerCmd === "lab" || lowerCmd === "linkedin" || lowerCmd === "email" || lowerCmd === "experience")
@@ -179,7 +181,9 @@ export default function Terminal({ onClose, posts = [] }: { posts?: Article[]; o
     <div className="between"><strong>Arshad_OS / Ask AI</strong><button className="icon" aria-label="Close assistant" onClick={onClose}><X /></button></div>
     <div className="transcript" role="log" aria-label="Conversation">
       {displayHistory.length <= 1 && <>
-        <p>AI questions go to Gemini. Keep personal information out of the chat.</p>
+        <p>AI questions go to Gemini. Keep personal information out of the chat.
+          <a href="/compare" onClick={onClose}>Compare a job description privately →</a>
+        </p>
         <div className="filters">{prompts.map(q => <button key={q} onClick={() => submit(q)}>{q}</button>)}</div>
       </>}
       {displayHistory.map((msg, index) => <div key={index} className="message">

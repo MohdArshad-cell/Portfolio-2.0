@@ -267,6 +267,20 @@ body:has(dialog[open]) { overflow: hidden; }
 .mode, .stages [data-current=true] { color: var(--accent); }
 .mode { text-align: left; padding: 10px 0; }
 nav { gap: 16px; }
+.compare textarea { display: block; resize: vertical; min-height: 150px; width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 14px; color: var(--ink); font: inherit; margin: 12px 0; }
+.compare .bench p { font-size: .92rem; }
+.compare #privacy svg { display: inline; margin-right: 5px; vertical-align: text-bottom; color: var(--accent); }
+.compare [role=alert] { font-weight: 600; color: var(--ink); }
+.evidence { border-top: 1px solid var(--line); padding-top: 24px; margin: 32px 0; }
+.evidence article { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 20px; margin-top: 16px; }
+.evidence h4 { margin-bottom: 14px; }
+.evidence article p { margin: 8px 0 0; }
+.evidence article div { margin-top: 6px; }
+.evidence a:hover { text-decoration: underline; }
+.compare h1 { font-size: clamp(2.3rem,5vw,4rem); }
+.metrics { padding: 18px 0 80px; font-size: .9rem; border-top: 1px solid var(--line); }
+.metrics input { accent-color: var(--accent); }
+.metrics label { cursor: pointer; font-weight: 600; }
 .explore { margin-top: 20px; }
 .request-flow p { font-size: .95rem; }
 .request-flow .filters { margin: 12px 0; }

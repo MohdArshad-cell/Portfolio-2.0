@@ -1,3 +1,5 @@
+import { metricsConfig } from "@/lib/metrics-config";
+import PortfolioMetrics from "@/components/PortfolioMetrics";
 import ViewModeProvider from "@/components/ViewModeProvider";
 import { getSortedLogsData } from "@/lib/markdown";
 import type { Metadata } from "next";
@@ -35,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <main id="main-content" tabIndex={-1}>{children}</main>
           <TerminalWrapper posts={getSortedLogsData().map(({ slug, title, tags, projectId }) => ({ slug, title, tags, projectId }))} />
+          {metricsConfig() && <PortfolioMetrics />}
           </ViewModeProvider>
         </ThemeProvider>
       </body>

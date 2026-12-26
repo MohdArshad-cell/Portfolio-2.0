@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    { url: baseUrl + "/compare" },
     { url: baseUrl + "/research/geosentinel" },
     { url: baseUrl + "/lab" },
     ...labs.map(l => ({ url: baseUrl + "/lab/" + l.id })),

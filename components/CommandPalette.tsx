@@ -22,10 +22,14 @@ export default function CommandPalette({ posts }: { posts: PostLink[] }) {
   const go = (url: string) => () => router.push(url);
   const entries: Result[] = [
     { name: "Ask AI", group: "Action", terms: "assistant terminal", action: () => show("assistant") },
-    { name: "Open résumé", terms: "resume cv", group: "Action", action: () => location.assign(profile.resume) },
+    { name: "Open résumé", terms: "resume cv", group: "Action", action: () => {
+      window.dispatchEvent(new Event("portfolio-resume"));
+      location.assign(profile.resume);
+    } },
     { name: developer ? "Recruiter view" : "Developer view", group: "Action", action: switchMode },
     { name: "Toggle theme", terms: "light dark", group: "Action", action: () => setTheme(theme === "dark" ? "light" : "dark") },
     ...labs.map(lab => ({ name: lab.title + " simulation", group: "Lab", action: go("/lab/" + lab.id) })),
+    {name: "Compare a job description", group: "Action", terms: "requirements recruiter skill match", action: go("/compare")},
     {name: "GeoSentinel methodology", group: "Research", action: go("/research/geosentinel")},
     ...Object.entries({
       about: "About", highlights: "Highlights", experience: "Experience", projects: "Projects",
