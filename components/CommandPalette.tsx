@@ -4,11 +4,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Search, X } from "lucide-react";
+import { labs } from "@/data/labs";
 import { profile } from "@/data/profile";
 import { publishedProjects, projectUrl } from "@/data/projects";
 import { useControls } from "./ViewModeProvider";
 
-export type PostLink = { slug: string; title: string; tags: string[] };
+export type PostLink = import("@/lib/assistant").Article;
 type Result = { name: string; group: string; terms?: string; action: () => void };
 
 export default function CommandPalette({ posts }: { posts: PostLink[] }) {
@@ -24,7 +25,8 @@ export default function CommandPalette({ posts }: { posts: PostLink[] }) {
     { name: "Open résumé", terms: "resume cv", group: "Action", action: () => location.assign(profile.resume) },
     { name: developer ? "Recruiter view" : "Developer view", group: "Action", action: switchMode },
     { name: "Toggle theme", terms: "light dark", group: "Action", action: () => setTheme(theme === "dark" ? "light" : "dark") },
-    ...["FlashTix", "FusionRAG"].map(name => ({ name: name + " simulation", group: "Lab", action: go("/lab/" + name.toLowerCase()) })),
+    ...labs.map(lab => ({ name: lab.title + " simulation", group: "Lab", action: go("/lab/" + lab.id) })),
+    {name: "GeoSentinel methodology", group: "Research", action: go("/research/geosentinel")},
     ...Object.entries({
       about: "About", highlights: "Highlights", experience: "Experience", projects: "Projects",
       lab: "System design lab", skills: "Technical expertise", clients: "Client work",

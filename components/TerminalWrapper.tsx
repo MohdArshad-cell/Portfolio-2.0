@@ -14,7 +14,7 @@ export default function TerminalWrapper({ posts }: { posts: PostLink[] }) {
     <button className="ask" onClick={() => show("assistant")} aria-label="Ask AI" aria-haspopup="dialog">
       <TerminalSquare size={18} /><span>Ask AI</span>
     </button>
-    {panel === "assistant" && <Terminal onClose={() => show(null)} />}
+    {panel === "assistant" && <Terminal posts={posts} onClose={() => show(null)} />}
     {panel === "palette" && <CommandPalette posts={posts}/>}
   </>;
 }

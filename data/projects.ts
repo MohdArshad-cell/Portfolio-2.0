@@ -23,6 +23,7 @@ export interface Project {
 const projects: Project[] = [
   {
     id: "careercatalyst", rank: 1, published: true, caseStudyReady: true,
+    labId: "careercatalyst",
     title: "Career Catalyst", kind: "Live Product", aliases: [],
     github: "https://github.com/MohdArshad-cell/Career-Catalyst",
     demo: "https://carrer-catalyst.vercel.app/",
@@ -45,6 +46,7 @@ const projects: Project[] = [
   },
   {
     id: "sentinelledger", rank: 3, published: true, caseStudyReady: true,
+    labId: "sentinelledger",
     title: "SentinelLedger", kind: "Backend Service", aliases: [],
     github: "https://github.com/MohdArshad-cell/Sentinal-Ledger",
     subtitle: "Distributed financial ledger",
@@ -66,6 +68,7 @@ const projects: Project[] = [
   },
   {
     id: "eventpulse", rank: 5, published: true, caseStudyReady: true,
+    labId: "eventpulse",
     title: "EventPulse", kind: "Backend Service", aliases: [],
     github: "https://github.com/MohdArshad-cell/EventPulse",
     subtitle: "Webhook delivery and recovery",
@@ -76,6 +79,7 @@ const projects: Project[] = [
   },
   {
     id: "gateflow", rank: 6, published: true, caseStudyReady: true,
+    labId: "gateflow",
     title: "GateFlow", kind: "Backend Service", aliases: [],
     github: "https://github.com/MohdArshad-cell/GateFlow",
     subtitle: "Distributed API rate limiting",
@@ -86,6 +90,7 @@ const projects: Project[] = [
   },
   {
     id: "streamflow", rank: 7, published: true, caseStudyReady: true,
+    labId: "streamflow",
     title: "StreamFlow", kind: "Backend Service", aliases: [],
     github: "https://github.com/MohdArshad-cell/StreamFlow",
     subtitle: "Event-driven notifications",

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Github, ExternalLink } from "lucide-react";
 import { caseStudies, projectUrl, type Project } from "@/data/projects";
 import { studies } from "@/data/studies";
 import { getSortedLogsData } from "@/lib/markdown";
+import ReadmeReview from "./ReadmeReview";
 import Mermaid from "./Mermaid";
 
 const screens = [
@@ -15,7 +16,7 @@ const screens = [
 export default function ProjectClient({ project: p }: { project: Project }) {
   const study = studies[p.id];
   const next = caseStudies[caseStudies.findIndex(item => item.id === p.id) + 1];
-  const article = getSortedLogsData().find(post => post.projectId === p.id);
+  const articles = getSortedLogsData().filter(post => post.projectId === p.id);
   return <article className="reader">
     <Link className="text-link" href="/#projects"><ArrowLeft />All projects</Link>
     <p className="eyebrow">0{p.rank} / {p.kind}</p>
@@ -50,14 +51,14 @@ export default function ProjectClient({ project: p }: { project: Project }) {
       </div>
       <aside className="trace"><span className="eyebrow">Illustrative example</span><h3>{study.example}</h3>
         <ol>{study.trace.map(step => <li key={step}>{step}</li>)}</ol>
-        {p.id === "readme-pro" && <pre><code>{"- A notes app.\n+ HTTP requests enter api.py.\n+ store.py persists notes in SQLite."}</code></pre>}
+        {p.id === "readme-pro" && <ReadmeReview />}
       </aside>
       <h2>Failure handling and limitations</h2><p>{study.failure}</p>
       {study.sources?.map(([label, file]) => <a className="text-link" key={file} href={p.github + "/blob/main/" + file}>{label}<ExternalLink /></a>)}
       {p.metrics?.map(m => <p key={m.scope + m.statistic}><a href={m.evidenceUrl}>{m.scope} · {m.statistic} {m.value} {m.unit} · {m.date} · {m.conditions}</a></p>)}
       <h2>What I learned</h2><p>{study.lesson}</p>
     </>}
-    {article && <Link className="text-link" href={"/logs/" + article.slug}>{article.title} <ArrowRight /></Link>}
+    {articles.map(article => <Link key={article.slug} className="text-link" href={"/logs/" + article.slug}>{article.title} <ArrowRight /></Link>)}
     <div className="foot"><Link href="/#projects">All projects</Link>
       {next && <Link className="text-link" href={projectUrl(next)}>Next · {next.title} <ArrowRight /></Link>}
     </div>

@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a className="skip" href="#main-content">Skip to content</a>
           <Navbar />
           <main id="main-content" tabIndex={-1}>{children}</main>
-          <TerminalWrapper posts={getSortedLogsData().map(({ slug, title, tags }) => ({ slug, title, tags }))} />
+          <TerminalWrapper posts={getSortedLogsData().map(({ slug, title, tags, projectId }) => ({ slug, title, tags, projectId }))} />
           </ViewModeProvider>
         </ThemeProvider>
       </body>

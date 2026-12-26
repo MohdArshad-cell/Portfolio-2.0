@@ -5,7 +5,7 @@ export default function Lab() {
   return <div className="reader">
     <p className="eyebrow">Educational simulations</p>
     <h1>System design lab</h1>
-    <p>Explore two design decisions with small, reproducible examples in your browser.</p>
+    <p>Explore seven design decisions with small, reproducible examples in your browser.</p>
     <Experiments />
   </div>;
 }

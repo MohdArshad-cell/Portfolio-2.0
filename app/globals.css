@@ -148,6 +148,20 @@ summary { color: var(--accent); margin-top: 18px; font-weight: 550; }
 .assistant { margin: auto; width: min(650px,94%); max-height: 88dvh; background: var(--panel); color: var(--ink); border-radius: 15px; border: 1px solid var(--line); padding: 20px; font-size: .9rem; }
 .assistant::backdrop { background: #020617bc; }
 body:has(dialog[open]) { overflow: hidden; }
+.assistant > .actions { gap: 6px 14px; margin-top: 12px; }
+.assistant > .actions .text-link { font-size: .82rem; }
+.experiments .btn[aria-pressed=true], .reader .btn[aria-pressed=true] { border-color: var(--accent); }
+#review pre { white-space: pre-wrap; }
+.vote-bar { background: var(--wash); margin: 8px 0 20px; border-radius: 8px; overflow: hidden; }
+.vote-bar div { height: 14px; background: var(--accent); }
+.assistant[open]:not(.palette) { display: flex; flex-direction: column; max-height: min(90dvh, var(--visible-height,90dvh)); }
+.assistant .transcript { min-height: 60px; overscroll-behavior: contain; }
+.assistant form { display: flex; align-items: center; gap: 10px; }
+.assistant form input { min-width: 0; }
+.transcript .filters { margin: 10px 0; }
+.transcript .filters button { text-align: left; }
+.transcript .message { margin-bottom: 18px; }
+.transcript .message p { margin-bottom: 4px; }
 .transcript { height: min(50dvh,500px); overflow-y: auto; margin: 15px 0; }
 .transcript p { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 18px; }
 .transcript .user { color: var(--ink); text-align: right; }

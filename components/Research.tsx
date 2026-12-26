@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { research } from "@/data/profile";
 import SectionTitle from "./SectionTitle";
 
@@ -23,6 +24,7 @@ export default function Research() {
             <li>Explore conflict scenarios with simulations and compare trajectories through interactive visualizations.</li>
           </ol>
         </details>
+        <Link className="text-link" href="/research/geosentinel">Explore the historical example →</Link>
       </div>
     </div>
   </section>;
