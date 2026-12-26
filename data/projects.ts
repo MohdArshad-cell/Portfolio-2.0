@@ -34,6 +34,7 @@ const projects: Project[] = [
   },
   {
     id: "fusionrag", rank: 2, published: true, caseStudyReady: true,
+    labId: "fusionrag",
     title: "FusionRAG", kind: "Engineering Prototype", aliases: [],
     github: "https://github.com/MohdArshad-cell/FusionRAG",
     subtitle: "Hybrid document retrieval",
@@ -54,6 +55,7 @@ const projects: Project[] = [
   },
   {
     id: "flashtix", rank: 4, published: true, caseStudyReady: true,
+    labId: "flashtix",
     title: "FlashTix", kind: "Backend Service", aliases: [],
     github: "https://github.com/MohdArshad-cell/FlashTix",
     subtitle: "Concurrent ticket booking",

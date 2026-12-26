@@ -14,6 +14,11 @@ export default function ProjectCard({ project: p }: { project: Project }) {
       </div>
       <h3><Link href={projectUrl(p)}>{p.title}</Link></h3>
       <p>{p.desc}</p>
+      <div className="dev-only">
+        <p>{p.content}</p>
+        <Link className="text-link" href={projectUrl(p) + "#architecture"}>View architecture →</Link>
+        {p.labId && <Link className="text-link" href={"/lab/" + p.labId}>Try simulation →</Link>}
+      </div>
       <ul className="tags">{p.tech.slice(0, flag ? 5 : 3).map(t => <li key={t}>{t}</li>)}</ul>
       <div className="actions">
         {p.demo && <a href={p.demo} className="btn primary">Live demo <ArrowUpRight /></a>}

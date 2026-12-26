@@ -1,3 +1,4 @@
+import RequestFlow from "./RequestFlow";
 import { ArrowDownRight, Download, Github, MapPin } from "lucide-react";
 import { profile, experience } from "@/data/profile";
 import StackArt from "./StackArt";
@@ -16,6 +17,7 @@ export default function Hero() {
           <a className="btn" download href={profile.resume}><Download />Download résumé</a>
           <a className="btn github" aria-label="GitHub profile" href={profile.github}><Github /></a>
         </div>
+        <RequestFlow />
       </div>
       <StackArt />
     </div>

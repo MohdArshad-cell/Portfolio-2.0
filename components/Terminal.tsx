@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { findProjects, projectUrl } from "@/data/projects";
 import { profile } from "@/data/profile";
@@ -8,7 +8,7 @@ type Message = { role: string; text: string; links?: { label: string; href: stri
 
 export default function Terminal({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = dialog.current;
     element?.showModal();
     return () => {

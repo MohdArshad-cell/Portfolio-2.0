@@ -1,18 +1,20 @@
 "use client";
+import { useControls } from "./ViewModeProvider";
 import Link from "next/link";
 
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, Moon, Sun, Terminal, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Search, Sun, Terminal, X } from "lucide-react";
 import { profile } from "@/data/profile";
 
 const sections = [
   ["about", "About"], ["experience", "Experience"], ["projects", "Projects"],
-  ["clients", "Clients"], ["research", "Research"], ["writing", "Writing"],
+  ["lab", "Lab"], ["clients", "Clients"], ["research", "Research"], ["writing", "Writing"],
 ];
 
 export default function Navbar() {
+  const { developer, switchMode, show } = useControls();
   const path = usePathname();
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
@@ -49,9 +51,15 @@ export default function Navbar() {
       </button>
       <nav id="navigation" className={open ? "opened" : ""} aria-label="Primary">
         {sections.map(([id, name]) => <Link key={id} href={"/#" + id} onClick={close}
-          aria-current={(path === "/" ? active === id : path.startsWith("/project/") && id === "projects") ? "location" : undefined}>{name}</Link>)}
+          aria-current={(path === "/" ? active === id :
+            (path.startsWith("/project/") && id === "projects") ||
+            (path.startsWith("/lab") && id === "lab") ||
+            (path.startsWith("/logs") && id === "writing")) ? "location" : undefined}>{name}</Link>)}
         <a href={profile.resume} onClick={close}>Résumé</a>
+        <button className="mode" aria-label={developer ? "Switch to recruiter view" : "Explore engineering details in developer view"}
+          onClick={() => { close(); switchMode(); }}>{developer ? "Recruiter view" : "Developer view"}</button>
       </nav>
+      <button className="icon search-trigger" aria-label="Open command palette" aria-haspopup="dialog" title="Search (Ctrl/⌘ K)" onClick={() => { close(); show("palette"); }}><Search /></button>
       <button className="icon theme" aria-label="Toggle light and dark theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}><Sun /><Moon /></button>
       <Link href="/#contact" className="btn small" onClick={close}>Contact <ArrowUpRight /></Link>
     </div>

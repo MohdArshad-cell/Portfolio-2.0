@@ -1,3 +1,4 @@
+import LabPreview from "@/components/LabPreview";
 import ClientWork from "@/components/ClientWork";
 import LatestLogs from "@/components/LatestLogs";
 import GitHubStats from "@/components/GitHubStats";
@@ -21,6 +22,7 @@ export default function Home() {
       <ProfessionalHighlights />
       <Experience />
       <Projects />
+      <LabPreview />
       <Skills />
       <ClientWork />
       <Research />

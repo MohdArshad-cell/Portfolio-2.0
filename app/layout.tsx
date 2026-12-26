@@ -1,3 +1,5 @@
+import ViewModeProvider from "@/components/ViewModeProvider";
+import { getSortedLogsData } from "@/lib/markdown";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { profile, experience } from "@/data/profile";
@@ -28,10 +30,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${sans.variable} ${mono.variable} antialiased`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <ViewModeProvider>
           <a className="skip" href="#main-content">Skip to content</a>
           <Navbar />
           <main id="main-content" tabIndex={-1}>{children}</main>
-          <TerminalWrapper />
+          <TerminalWrapper posts={getSortedLogsData().map(({ slug, title, tags }) => ({ slug, title, tags }))} />
+          </ViewModeProvider>
         </ThemeProvider>
       </body>
     </html>

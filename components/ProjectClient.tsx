@@ -23,6 +23,7 @@ export default function ProjectClient({ project: p }: { project: Project }) {
     <p>{p.desc}</p>
     <div className="actions">
       {p.demo && <a className="btn primary" href={p.demo}>Live demo <ExternalLink /></a>}
+      {p.labId && <Link className="btn" href={"/lab/" + p.labId}>Try simulation</Link>}
       <a className="btn" href={p.github}><Github />GitHub</a>
     </div>
     {p.demo && <p className="meta">Public tools are available without signing in. Account features require login.</p>}

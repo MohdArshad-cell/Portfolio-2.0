@@ -1,3 +1,4 @@
+import { labs } from "@/data/labs";
 import { caseStudies } from "@/data/projects";
 import { siteOrigin } from "@/data/site";
 import { MetadataRoute } from 'next';
@@ -30,6 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    { url: baseUrl + "/lab" },
+    ...labs.map(l => ({ url: baseUrl + "/lab/" + l.id })),
     ...projects,
     ...logs,
   ];
