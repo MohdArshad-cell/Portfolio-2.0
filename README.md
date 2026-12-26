@@ -1,43 +1,83 @@
 # Arshad_OS · Mohd Arshad
 
-Software Engineer | Backend & AI Systems · HireEase · Lucknow, India
+**[Live portfolio](https://portfolio-2-0-sigma-gray.vercel.app/) · [Résumé](https://portfolio-2-0-sigma-gray.vercel.app/asset/ARSHAD.pdf) · [LinkedIn](https://www.linkedin.com/in/mohd-arshad-156227314) · [GitHub](https://github.com/MohdArshad-cell)**
 
-This Next.js portfolio covers distributed systems, applied AI and web development. It includes project architecture pages, Markdown engineering articles and an optional Gemini assistant.
+I’m Mohd Arshad, a software engineer at HireEase based in Lucknow, India. I build backend services and AI applications with Java, Spring Boot, Python and FastAPI. This portfolio brings together **8 project case studies, 7 interactive simulations and 11 engineering articles**.
 
-## Local development
+[![Arshad_OS homepage with project, résumé and job comparison links beside a layered system diagram](docs/portfolio.jpg)](https://portfolio-2-0-sigma-gray.vercel.app/)
 
-Install dependencies with `npm ci`, then run `npm run dev` and open [localhost](http://localhost:3000).
-For AI answers, set `GEMINI_API_KEY` in an untracked `.env.local`. Local commands such as `projects Kafka`, `resume`, `contact` and `blog` work without a key.
-Use `SITE_URL` to override the production origin for metadata and sitemap generation.
+## Where to start
 
-## Content
+- **Review my work.** Browse [professional experience](https://portfolio-2-0-sigma-gray.vercel.app/#experience) or [compare a job description](https://portfolio-2-0-sigma-gray.vercel.app/compare) with evidence from specific projects and roles. The comparison runs in your browser and sends no pasted text to the server or an AI model.
+- **Try the flagship project.** Open [Career Catalyst](https://carrer-catalyst.vercel.app/) or follow the [résumé generation pipeline](https://portfolio-2-0-sigma-gray.vercel.app/logs/resume-generation) from a job description to a finished PDF.
+- **Explore a design decision.** In the [FlashTix lab](https://portfolio-2-0-sigma-gray.vercel.app/lab/flashtix), leave one seat and two buyers selected, then choose **Compare**. The unprotected path confirms both buyers. The atomic path confirms one and rejects the other. [Read how the locking strategies differ](https://portfolio-2-0-sigma-gray.vercel.app/logs/lock-comparison).
 
-- [Public profile](data/profile.ts) contains experience, education, research and credentials.
-- [Project records](data/projects.ts) control publication, order and detail page availability. Give each project a unique ID and rank. Leave metrics empty until a reproducible report is available.
-- [Assistant context](data/technical-context.ts) selects approved fields. Keep private information outside the repository.
-- [Articles](content/logs) use Markdown with title, date, description, tags and an optional project ID.
+## Projects
 
-## Contact
+Select a project for its architecture, design trade-offs and failure cases. The [system design lab](https://portfolio-2-0-sigma-gray.vercel.app/lab) uses educational simulations. For an example with measured results, see the [Spring Boot baseline](https://portfolio-2-0-sigma-gray.vercel.app/logs/spring-baseline), [runner](public/examples/benchmark.py) and [raw timings](public/examples/baseline.csv).
 
-[GitHub](https://github.com/MohdArshad-cell) · [LinkedIn](https://www.linkedin.com/in/mohd-arshad-156227314) · [Résumé](public/asset/ARSHAD.pdf)
+| Case study | Engineering focus | Explore |
+| --- | --- | --- |
+| [Career Catalyst](https://portfolio-2-0-sigma-gray.vercel.app/project/careercatalyst) | Tailor a résumé to a job description and generate a PDF with FastAPI, Gemini and LaTeX. | [Lab](https://portfolio-2-0-sigma-gray.vercel.app/lab/careercatalyst) · [Code](https://github.com/MohdArshad-cell/Career-Catalyst) |
+| [FusionRAG](https://portfolio-2-0-sigma-gray.vercel.app/project/fusionrag) | Combine keyword and vector search, then trace an answer back to its source. | [Lab](https://portfolio-2-0-sigma-gray.vercel.app/lab/fusionrag) · [Code](https://github.com/MohdArshad-cell/FusionRAG) |
+| [SentinelLedger](https://portfolio-2-0-sigma-gray.vercel.app/project/sentinelledger) | Reconcile a payment when a wallet update loses its acknowledgement. | [Lab](https://portfolio-2-0-sigma-gray.vercel.app/lab/sentinelledger) · [Code](https://github.com/MohdArshad-cell/Sentinal-Ledger) |
+| [FlashTix](https://portfolio-2-0-sigma-gray.vercel.app/project/flashtix) | Prevent two buyers from booking the same seat with Redis and PostgreSQL. | [Lab](https://portfolio-2-0-sigma-gray.vercel.app/lab/flashtix) · [Code](https://github.com/MohdArshad-cell/FlashTix) |
+| [EventPulse](https://portfolio-2-0-sigma-gray.vercel.app/project/eventpulse) | Retry webhook deliveries and replay parked events after an outage. | [Lab](https://portfolio-2-0-sigma-gray.vercel.app/lab/eventpulse) · [Code](https://github.com/MohdArshad-cell/EventPulse) |
+| [GateFlow](https://portfolio-2-0-sigma-gray.vercel.app/project/gateflow) | Compare token bucket and sliding window limits across two servers. | [Lab](https://portfolio-2-0-sigma-gray.vercel.app/lab/gateflow) · [Code](https://github.com/MohdArshad-cell/GateFlow) |
+| [StreamFlow](https://portfolio-2-0-sigma-gray.vercel.app/project/streamflow) | Trace a notification from Kafka through MongoDB to a Redis cache. | [Lab](https://portfolio-2-0-sigma-gray.vercel.app/lab/streamflow) · [Code](https://github.com/MohdArshad-cell/StreamFlow) |
+| [README Pro](https://portfolio-2-0-sigma-gray.vercel.app/project/readme-pro) | Review a generated architecture diagram and README diff before merging. | [Review](https://portfolio-2-0-sigma-gray.vercel.app/project/readme-pro#review) · [Code](https://github.com/MohdArshad-cell/README-ENGINE) |
 
-## Publishing content
+[Developer view](https://portfolio-2-0-sigma-gray.vercel.app/?view=developer) expands the technical details. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>⌘</kbd> + <kbd>K</kbd> to search projects, articles, labs and actions.
 
-This site uses Next.js App Router, React, TypeScript, Tailwind CSS and Mermaid. Public pages render on the server. Diagrams and the optional assistant load on demand.
+## Writing and research
 
-1. Add a record in `data/projects.ts` with a unique slug and rank. Keep a project unpublished while drafting.
-2. Add the case study in `data/studies.ts`, including decisions, an illustrative example, limitations and source links. Set `caseStudyReady` when the page is ready. Until then the card links to GitHub.
-3. For an article, add a Markdown file in `content/logs` with an ISO date, title, description, tags and the matching `projectId`. The filename supplies the slug.
+The [engineering articles](https://portfolio-2-0-sigma-gray.vercel.app/logs) include walkthroughs of [Kafka consumer recovery](https://portfolio-2-0-sigma-gray.vercel.app/logs/kafka-recovery), [hybrid retrieval](https://portfolio-2-0-sigma-gray.vercel.app/logs/hybrid-retrieval) and [double-entry ledgers in Java](https://portfolio-2-0-sigma-gray.vercel.app/logs/double-entry).
 
-Run `npm run lint` and `npm run build` before publishing. Keep sample data separate from measured results.
+I presented **GeoSentinel**, co-authored with Mohammad Anas, at the International Conference on AI in Digital Growth (ADG 2026). The [research walkthrough](https://portfolio-2-0-sigma-gray.vercel.app/research/geosentinel) explains the methodology and uses a separate example from UN voting records to show how the choice of denominator changes a result.
 
-## Comparing role requirements
+## Run locally
 
-Open `/compare` from the introduction, the command palette or the assistant’s `compare` command. Paste up to 6,000 characters and 50 distinct requirements. Processing starts when the visitor selects Compare. The browser checks the vocabulary in `lib/compare.ts` against public case studies and role descriptions. It keeps input in page memory and sends no comparison text to Gemini, analytics or the application server. Clear removes the draft and results.
+The site uses **Next.js 16** with the App Router, **React 19**, **TypeScript**, **Tailwind CSS** and **Mermaid**. Install Node.js 20.9 or newer and npm. No API key is required to explore the portfolio.
 
-The three groups describe available evidence. Review the linked sources for seniority, duration and unrecognized requirements. The tool does not predict hiring outcomes.
+```bash
+git clone https://github.com/MohdArshad-cell/Portfolio-2.0.git
+cd Portfolio-2.0
+npm ci
+npm run dev
+```
 
-## Optional aggregate counters
+Open [localhost:3000](http://localhost:3000). Try [the lab](http://localhost:3000/lab) or select **Ask AI** and enter `projects Kafka`, `resume`, `contact`, `blog` or `compare`. These commands work locally without Gemini.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check the code with ESLint |
+| `npm run build` | Build the production site and validate types |
+| `npm start` | Serve the production build locally |
+
+## Configuration and maintenance
+
+All settings are optional. Keep local secrets in an untracked `.env.local`.
+
+| Variable | Purpose |
+| --- | --- |
+| `GEMINI_API_KEY` | Enable streamed AI answers. Gemini receives the question, recent conversation context and approved portfolio facts. |
+| `SITE_URL` | Set the absolute site origin used for metadata and the sitemap. |
+
+<details>
+<summary><strong>Update projects, articles and profile information</strong></summary>
+
+- Edit [profile records](data/profile.ts) for experience, education, research and credentials. The [assistant context](data/technical-context.ts) selects the public fields available to Gemini.
+- Add a unique ID and rank to [project records](data/projects.ts). Keep `published` false while drafting. Add decisions, examples, failure modes and sources to [case studies](data/studies.ts), then set `caseStudyReady` when the page is ready.
+- Register simulations in [lab data](data/labs.ts) and the [lab route](app/lab/%5Bid%5D/page.tsx). Connect the project through `labId`.
+- Add Markdown to [content/logs](content/logs). The filename becomes the URL slug. Include a title, quoted ISO date, description, tags and an optional matching `projectId`. Use `draft: true` to keep a post out of public listings.
+- The [comparison logic](lib/compare.ts) checks up to 6,000 characters and 50 distinct requirements. Review the evidence links for seniority, duration and unrecognized terms.
+
+Run `npm run lint` and `npm run build` before publishing. Keep illustrative results separate from measured performance.
+
+</details>
+
+<details>
+<summary><strong>Configure optional aggregate counters</strong></summary>
 
 Counters are off by default. Before enabling them, review host access logs, data retention and the Redis provider. To enable the visitor opt-in control, configure the following server variables at build and runtime, then rebuild.
 
@@ -48,3 +88,5 @@ Counters are off by default. Before enabling them, review host access logs, data
 The checkbox below the page content starts unchecked. Consent lasts until the visitor disables it or reloads. Do Not Track and Global Privacy Control suppress counts. Each event sends one allowed name to `/api/metrics` without cookies, referrer or request body. The server increments a UTC monthly hash. The application stores no visitor IDs, IP addresses, URLs, messages or job descriptions in these counters. Normal hosting infrastructure can independently receive connection metadata.
 
 Read the month in your Redis console with `HGETALL portfolio:2026-12`, substituting the desired month. Fields are `study.<project-id>`, `demo.<project-id>` and `resume`. Counts reflect opted-in actions, can include repeat or automated events, and may be lost when storage is unavailable. There is no public reporting endpoint. Configure retention or remove old monthly hashes according to your retention policy.
+
+</details>
