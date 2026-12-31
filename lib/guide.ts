@@ -10,7 +10,7 @@ export const prompts = [
   "Which Java project should I start with?", "How does FlashTix prevent double booking?",
   "Which projects demonstrate distributed systems?", "Which projects use Kafka?",
   "What did Arshad contribute at HireEase?", "What AI experience does Arshad have?",
-  "Show me measured benchmarks", "Where did Arshad present GeoSentinel?", "Open résumé",
+  "Show me measured benchmarks", `Who wrote ${research.name}?`, "Open résumé",
 ];
 
 export function guide(query: string) {
@@ -29,8 +29,8 @@ export function guide(query: string) {
     return {text:experience[0].points.join(" "),links:[actions.experience]};
   if (q.includes("what ai experience"))
     return {text:"Arshad built a Gemini résumé pipeline at HireEase. Career Catalyst turns structured drafts into PDFs, and FusionRAG combines keyword and semantic retrieval.",links:[actions.experience,project("careercatalyst"),project("fusionrag")]};
-  if (/geosentin[ae]l|research paper/.test(q) && /present|co-?author/.test(q))
-    return {text:research.presentation,links:[actions.research]};
+  if (/geosentin[ae]l|research paper/.test(q) && /present|author|wrote|written/.test(q))
+    return {text:`${research.author} wrote the paper and presented it at ${research.conference}.`, links:[actions.research]};
   if (/^(show me |show |open )?(measured )?benchmarks?$/.test(q))
     return {text:"The published tests cover ranking and cache lookups in FusionRAG and circuit breaker recovery in EventPulse. The measurements use isolated components on localhost.", links:[benchmarks,project("fusionrag"),project("eventpulse")]};
   if (/^(open )?(engineering )?decisions$/.test(q))

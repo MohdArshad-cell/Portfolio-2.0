@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Search, X } from "lucide-react";
 import { labs } from "@/data/labs";
-import { profile } from "@/data/profile";
+import { profile, research } from "@/data/profile";
 import { publishedProjects, projectUrl } from "@/data/projects";
 import { useControls } from "./ViewModeProvider";
 
@@ -33,11 +33,11 @@ export default function CommandPalette({ posts }: { posts: PostLink[] }) {
     {name: "Engineering decisions", group: "Page", action: go("/decisions")},
     {name: "Measured benchmarks", group: "Page", action: go("/benchmarks")},
     {name: "Architecture playground", group: "Lab", action: go("/#playground")},
-    {name: "GeoSentinel methodology", group: "Research", action: go("/research/geosentinel")},
+    {name: research.name + " methodology", terms: "GeoSentinel", group: "Research", action: go("/research/geosentinel")},
     ...Object.entries({
       about: "About", highlights: "Highlights", experience: "Experience", projects: "Projects",
       lab: "System design lab", skills: "Technical expertise",
-      research: "GeoSentinel research", credentials: "Certifications", writing: "Engineering articles",
+      research: research.name + " research", credentials: "Certifications", writing: "Engineering articles",
       achievements: "Education", github: "GitHub", contact: "Contact",
     }).map(([id, name]) => ({ name, group: "Section", terms: id, action: go("/#" + id) })),
     ...publishedProjects.map(p => ({

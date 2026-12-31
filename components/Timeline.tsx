@@ -1,4 +1,4 @@
-import { education, experience } from "@/data/profile";
+import { education, experience, research } from "@/data/profile";
 import SectionTitle from "./SectionTitle";
 
 export default function Timeline() {
@@ -15,7 +15,7 @@ export default function Timeline() {
       </div>
       <ol>{[
         ["March 2025", experience[1].role + " at HireEase", "#experience"],
-        ["April 2026", "Presented GeoSentinel at ADG 2026", "#research"],
+        ["April 2026", `Authored and presented ${research.name} at ADG 2026`, "#research"],
         ["May 2026", "Promoted to Software Engineer at HireEase", "#experience"],
       ].map(([date, title, link]) => <li key={date} className="position"><span className="meta">{date}</span>
         <h4><a href={link}>{title}</a></h4></li>)}</ol>

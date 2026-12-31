@@ -2,14 +2,15 @@ import Link from "next/link";
 import { research } from "@/data/profile";
 import VoteExplorer from "./VoteExplorer";
 
-export const metadata = {title: "GeoSentinel methodology | Mohd Arshad", description: research.summary, alternates: {canonical: "/research/geosentinel"}};
+export const metadata = {title: research.name + " methodology | " + research.author, authors: [{name: research.author}], description: research.summary, alternates: {canonical: "/research/geosentinel"}};
 export default function GeoSentinel() {
   return <article className="reader">
     <Link href="/#research">← Research</Link>
     <p className="eyebrow">Conference paper presented · ADG 2026</p>
     <h1>{research.name}</h1>
     <p className="lead">{research.title}</p>
-    <p>{research.presentation}</p>
+    <p><strong>{research.author}</strong> · Author and presenter</p>
+    <p>Presented at {research.conference}.</p>
     <p>{research.summary}</p>
     <h2>From narrative to time series</h2>
     <ol>

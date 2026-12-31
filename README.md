@@ -35,7 +35,7 @@ Select a project for its architecture, design trade-offs and failure cases. The 
 
 The [engineering articles](https://portfolio-2-0-sigma-gray.vercel.app/logs) include walkthroughs of [Kafka consumer recovery](https://portfolio-2-0-sigma-gray.vercel.app/logs/kafka-recovery), [hybrid retrieval](https://portfolio-2-0-sigma-gray.vercel.app/logs/hybrid-retrieval) and [double-entry ledgers in Java](https://portfolio-2-0-sigma-gray.vercel.app/logs/double-entry).
 
-I co-authored **GeoSentinel** and presented it at the International Conference on AI in Digital Growth (ADG 2026). The [research walkthrough](https://portfolio-2-0-sigma-gray.vercel.app/research/geosentinel) explains the methodology and uses a separate example from UN voting records to show how the choice of denominator changes a result.
+I wrote **GeoSentinal** and presented it at the International Conference on AI in Digital Growth (ADG 2026) on April 12, 2026. The [research walkthrough](https://portfolio-2-0-sigma-gray.vercel.app/research/geosentinel) explains the methodology and uses a separate example from UN voting records to show how the choice of denominator changes a result.
 
 ## Run locally
 

@@ -35,6 +35,12 @@ it("offers local answers to guide suggestions", () => {
   expect(guide("Tell me something else")).toBeNull();
 });
 
+it("credits the research author for both spellings of the paper name", () => {
+  for (const name of ["GeoSentinal", "GeoSentinel"]) {
+    expect(guide("Who wrote " + name + "?")?.text).toContain("Mohd Arshad wrote the paper");
+  }
+});
+
 it("connects design decisions to published content", () => {
   for(const topic of decisions) {
     expect(getProject(topic.project)?.caseStudyReady).toBe(true);

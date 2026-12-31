@@ -1,5 +1,5 @@
 import { publishedProjects, projectUrl } from "@/data/projects";
-import { profile } from "@/data/profile";
+import { profile, research } from "@/data/profile";
 
 export type Article = { slug: string; title: string; projectId?: string; tags: string[] };
 export const actions = {
@@ -8,7 +8,7 @@ export const actions = {
   email: { label: "Email", href: "mailto:" + profile.email },
   linkedin: { label: "LinkedIn", href: profile.linkedin },
   experience: { label: "HireEase experience", href: "/#experience" },
-  research: { label: "GeoSentinel research", href: "/research/geosentinel" },
+  research: { label: research.name + " research", href: "/research/geosentinel" },
   lab: { label: "System design lab", href: "/lab" },
   blog: { label: "Engineering articles", href: "/logs" },
 };
