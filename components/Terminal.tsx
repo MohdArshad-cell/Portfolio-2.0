@@ -6,11 +6,8 @@ import { profile } from "@/data/profile";
 
 import { actions, references, type Article } from "@/lib/assistant";
 
-const prompts = [
-  "Which backend systems has Arshad built?", "How does FlashTix handle concurrency?",
-  "What AI experience does Arshad have?", "Which projects use Kafka?",
-  "What did Arshad contribute at HireEase?", "Who co-authored the research paper?", "Open résumé",
-];
+import { guide, prompts } from "@/lib/guide";
+import AssistantLink from "./AssistantLink";
 type Message = { retry?: string; role: string; text: string; links?: { label: string; href: string }[] };
 
 export default function Terminal({ onClose, posts = [] }: { posts?: Article[]; onClose: () => void }) {
@@ -102,7 +99,7 @@ export default function Terminal({ onClose, posts = [] }: { posts?: Article[]; o
       setChatHistory([]);
       return;
     }
-    if (lowerCmd === "help") return reply("projects [keyword] · resume · contact · blog · lab · research · experience · compare · history · clear");
+    if (lowerCmd === "help") return reply("projects [keyword] · resume · contact · blog · lab · benchmarks · decisions · research · experience · compare · history · clear");
     if (["compare","job description","compare a job description"].includes(lowerCmd))
       return reply("Use the private comparison page for role requirements.", [{label:"Compare a job description",href:"/compare"}]);
     if (lowerCmd === "history") return reply(commandHistory.join("\n") || "History empty.");
@@ -128,6 +125,8 @@ export default function Terminal({ onClose, posts = [] }: { posts?: Article[]; o
       {label:named.title, href:projectUrl(named)},
       ...(named.labId ? [{label:"Try simulation", href:"/lab/"+named.labId}] : []),
     ]);
+    const local = guide(cmd);
+    if (local) return reply(local.text, local.links);
     const { links } = references(cmd, posts);
     let answer = "";
     let failure = "Assistant unavailable. Try a link below or type help.";
@@ -181,14 +180,14 @@ export default function Terminal({ onClose, posts = [] }: { posts?: Article[]; o
     <div className="between"><strong>Arshad_OS / Ask AI</strong><button className="icon" aria-label="Close assistant" onClick={onClose}><X /></button></div>
     <div className="transcript" role="log" aria-label="Conversation">
       {displayHistory.length <= 1 && <>
-        <p>AI questions go to Gemini. Keep personal information out of the chat.
+        <p>Suggested questions run locally. Other questions may go to Gemini. Please omit personal information.
           <a href="/compare" onClick={onClose}>Compare a job description privately →</a>
         </p>
         <div className="filters">{prompts.map(q => <button key={q} onClick={() => submit(q)}>{q}</button>)}</div>
       </>}
       {displayHistory.map((msg, index) => <div key={index} className="message">
         <p className={msg.role}>{msg.text}</p>
-        {msg.links?.map(link => <a href={link.href} key={link.href} onClick={onClose}>{link.label}</a>)}
+        {msg.links?.map(link => <AssistantLink key={link.href} link={link} close={onClose}/>)}
         {msg.retry && <button disabled={isThinking} className="btn small" onClick={() => submit(msg.retry!)}>Retry</button>}
       </div>)}
       {isThinking && <p>{partial || "Waiting for a response…"}</p>}

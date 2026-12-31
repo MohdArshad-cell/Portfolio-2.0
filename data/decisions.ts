@@ -1,0 +1,42 @@
+export const decisions = [
+  {
+    id: "messaging", title: "Kafka or RabbitMQ?", project: "streamflow",
+    question: "How can a notification service catch up after a consumer stops?",
+    choice: "In StreamFlow I used Kafka. The consumer can resume from a committed offset and replay retained events. If I need order for a recipient, I have to route that recipient’s events to the same partition.",
+    cost: "A write can succeed before the offset commit. A replay then delivers the event again, so the store needs to recognize its event ID.",
+    alternative: "For independent jobs with per-message acknowledgements and routing by topic, I would consider a RabbitMQ queue. Here I value replaying a historical range more.",
+    article: "kafka-recovery",
+  },
+  {
+    id: "locking", title: "Redis locks or optimistic locking?", project: "flashtix",
+    question: "Who wins when two buyers race for the last seat?",
+    choice: "FlashTix uses both. A short Redis lease limits work on a contested seat. A JPA version check at commit catches a stale write even if the lease expires.",
+    cost: "Redis adds a round trip. Releasing a lease also requires checking its ownership so a slow buyer cannot remove a newer buyer’s lock.",
+    alternative: "For low contention I would start with a conditional database update alone. A spike in rejected writes would give me a reason to add coordination.",
+    article: "lock-comparison",
+  },
+  {
+    id: "storage", title: "SQL or a document store?", project: "sentinelledger",
+    question: "Which record should settle a dispute about a wallet balance?",
+    choice: "SentinelLedger uses PostgreSQL for the journal. The debit and credit must balance, and I need to look up a specific payment before retrying it. Redis holds a separate wallet view.",
+    cost: "Two representations can disagree. After a timeout I check the posting before rebuilding the wallet view. A missing acknowledgement is ambiguous.",
+    alternative: "StreamFlow stores notifications in MongoDB. Fetching recent messages for a recipient is a different access pattern from reconciling transfers.",
+    article: "double-entry",
+  },
+  {
+    id: "boundaries", title: "Modular monolith or microservices?", project: "sentinelledger",
+    question: "When does separating services justify the operational cost?",
+    choice: "I separated orchestration, scoring, posting and wallet updates in SentinelLedger to explore partial failures. A Saga makes the sequence explicit and lets me reason about which step can be retried.",
+    cost: "Each boundary adds a timeout and another state to reconcile. I would add durable checkpoints before relying on recovery after an orchestrator restart.",
+    alternative: "For a small team with one release cycle I would start with modules in one deployable application. Independent deployment or substantially different scaling needs could justify a split.",
+    article: "double-entry",
+  },
+  {
+    id: "retrieval", title: "Vector search or hybrid retrieval?", project: "fusionrag",
+    question: "How do I find both an exact setting name and a paraphrased question?",
+    choice: "FusionRAG combines BM25 and dense search. Reciprocal rank fusion rewards passages near the top of either list without treating the two raw scores as comparable. A cross-encoder then reviews the shortlist.",
+    cost: "Every document change touches two indexes. Reranking adds compute, and a fast fusion step alone tells me little about answer quality.",
+    alternative: "For a small corpus of natural-language descriptions, I would compare a vector-only baseline against hybrid retrieval on labeled queries, including identifiers and unanswerable questions.",
+    article: "hybrid-retrieval",
+  },
+];

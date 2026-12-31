@@ -1,70 +1,76 @@
-// An exploded processor drawn in an isometric coordinate system.
-const plane = "matrix(1 .5 -1 .5 0 0)";
-const layers = [
-  { y: 315, size: 109, color: "#9071ff", edge: "#462aa2" },
-  { y: 245, size: 103, color: "#509aff", edge: "#2353a3" },
-  { y: 174, size: 94, color: "#47eeff", edge: "#087699" },
+import { Database, Layers, Network, Server, Workflow } from "lucide-react";
+import type { Load } from "@/lib/simulations/architecture";
+
+const units = [
+  [310, 64, "API gateway", Network, "#5df4ff"],
+  [156, 151, "Service A", Server, "#47d6ff"],
+  [464, 151, "Service B", Server, "#47d6ff"],
+  [156, 278, "Redis", Layers, "#52efbe"],
+  [464, 278, "Kafka", Workflow, "#b999ff"],
+  [310, 364, "PostgreSQL", Database, "#8d9bff"],
+] as const;
+
+const edges = [
+  "M310 64 L156 151", "M310 64 L464 151",
+  "M156 151 L156 278", "M464 151 L464 278",
+  "M156 151 L385 278 L464 278", "M464 151 L235 278 L156 278",
+  "M464 278 L310 364",
 ];
 
-export default function StackArt() {
-  return <svg className="stack-art" viewBox="0 0 600 510" fill="none" aria-hidden="true">
+export default function StackArt({ load, blocked, paused }: {load: Load; blocked: boolean; paused: boolean}) {
+  return <svg viewBox="0 0 620 436" fill="none" className="system-map" data-paused={paused}
+    role="img" aria-label={"Simulated API gateway routing to " + (load.serviceDown ? "service A" : "services A and B") +
+      ", Redis for reads and Kafka for writes. PostgreSQL " + (blocked ? "unavailable." : "online.")}>
     <defs>
-      <pattern id="micro" width="12" height="12" patternUnits="userSpaceOnUse">
-        <path d="M0 12V0H12" stroke="#aceaff" strokeOpacity=".23" strokeWidth=".7"/>
+      <pattern id="mesh" width="72" height="40" patternUnits="userSpaceOnUse">
+        <path d="M0 0L72 40M72 0L0 40" stroke="currentColor" opacity=".15"/>
+        <circle cx="36" cy="20" r="1.35" fill="currentColor" opacity=".42"/>
       </pattern>
-      <linearGradient id="glass" x2=".85" y2="1">
-        <stop stopColor="#273858"/><stop offset=".52" stopColor="#090f22"/><stop offset="1" stopColor="#203859"/>
+      <radialGradient id="fade"><stop offset=".5" stopColor="white"/><stop offset="1" stopColor="white" stopOpacity="0"/></radialGradient>
+      <mask id="vignette"><rect width="620" height="436" fill="url(#fade)"/></mask>
+      <linearGradient id="tile" x2=".75" y2="1">
+        <stop stopColor="#263d5d"/><stop offset=".54" stopColor="#0b1931"/><stop offset="1" stopColor="#163456"/>
       </linearGradient>
-      <linearGradient id="core" x2=".9" y2="1">
-        <stop stopColor="#c8ffff"/><stop offset=".5" stopColor="#44ecff"/><stop offset="1" stopColor="#288bda"/>
-      </linearGradient>
-      <filter id="bloom" x="-80%" y="-80%" width="260%" height="260%">
-        <feGaussianBlur stdDeviation="8"/>
-      </filter>
-      <filter id="halo" x="-80%" y="-80%" width="260%" height="260%">
-        <feGaussianBlur stdDeviation="25"/>
-      </filter>
+      <path id="diamond" d="M-7 -36Q0 -40 7 -36L61 -6Q72 0 61 6L7 36Q0 40 -7 36L-61 6Q-72 0 -61 -6Z"/>
     </defs>
-    <g transform="translate(300 0)">
-      <ellipse cy="360" rx="168" ry="61" fill="#6638ff" filter="url(#halo)" opacity=".35"/>
-      {[1,-1].map(side => <g key={side} transform={`scale(${side} 1)`}>
-        {[0,1,2,3,4,5].map(i => <g key={i} transform={`translate(0 ${i*12})`}>
-          <path d="M116 293l95 48 36 -18 43 22" stroke="#9486ff" opacity={.65-i*.09}/>
-          <circle cx={211} cy={341} r="2.3" fill="#a594ff"/>
-        </g>)}
-        <path d="M0 42L257 171V310L0 440" stroke="currentColor" strokeDasharray="3 7" opacity=".44"/>
-        <path d="M188 174L257 208M0 174L257 303" stroke="#57e8ff" opacity=".35"/>
-        {[0,1,2].map(i => <path key={i} d={`M${184-i*18} ${165+i*9}v151`} stroke="#7bdcff" strokeDasharray="3 6" opacity=".7"/>)}
+    <g mask="url(#vignette)">
+      <rect width="620" height="436" fill="url(#mesh)"/>
+      {[-1,1].map(s => <g key={s} transform={`translate(310 0) scale(${s} 1)`}>
+        {Array.from({length: 8}, (_, i) => <path key={i} transform={`translate(0 ${i*8})`}
+          d="M0 329 L-110 268H-176L-310 194M-310 193L-200 132H-131L0 59" stroke="#599fff" opacity=".26"/>)}
       </g>)}
-      {layers.map(({ y, size, color, edge }, index) => <g transform={`translate(0 ${y})`} key={y}>
-        <g transform={plane}>
-          <rect x={-size} y={-size} width={2*size} height={2*size} rx="12" fill={edge} filter="url(#halo)" opacity=".75"/>
-          {[18,14,11,8,4,0].map(depth => <rect key={depth} x={-size+depth} y={-size+depth} width={size*2} height={size*2} rx="11"
-            fill={depth ? "#080f22" : "url(#glass)"} stroke={depth===11 || !depth ? color : edge} strokeWidth={depth===11 ? 3 : 1.4}/> )}
-          <rect x={-size+5} y={-size+5} width={size*2-10} height={size*2-10} rx="8" fill="url(#micro)" stroke={color} strokeOpacity=".6"/>
-          {[0,90,180,270].map(angle => <g key={angle} transform={`rotate(${angle})`}>
-            {Array.from({length: 15}, (_, k) => <path key={k} d={`M${(k-7)*6} -38v-15l${(k-7)*3} -18V${-size+10}`} stroke={color} opacity={k%3===0 ? .93 : .38} strokeWidth="1.3"/>)}
-            <circle cx={size-15} cy={size-15} r="3" stroke={color} fill={edge}/>
-          </g>)}
-          <rect x="-53" y="-53" width="106" height="106" rx="7" stroke={color} strokeWidth="3" fill={color} opacity=".74" filter="url(#bloom)"/>
-          <rect x="-50" y="-50" width="100" height="100" rx="6" fill="#081a34" stroke={color} strokeWidth="2"/>
-          {index===2 && <>
-            <rect x="-44" y="-44" width="88" height="88" rx="4" fill="url(#core)"/>
-            <path d="M-25 -16L-8 0l-17 16M-1 16h27" stroke="#071b32" strokeWidth="7"/>
-          </>}
-        </g>
-        {[-1,1].map(s => <g key={s} transform={`scale(${s} 1)`}>
-          <path d={`M5 ${size+10}l${2*size-14} ${-size+7}`} stroke={color} strokeWidth="5" filter="url(#bloom)"/>
-          {Array.from({length: 10},(_,k)=><path key={k} d={`M${30+k*9} ${size-k*4.5-11}v4`} stroke={color} strokeWidth="3"/>)}
-        </g>)}
-      </g>)}
-      <g stroke="currentColor" opacity=".75">
-        <path d="M85 133L180 85H262M-170 237L-224 210H-275M82 373l111 56h72"/>
-        <circle cx="85" cy="133" r="3" fill="#58efff"/><circle cx="-170" cy="237" r="3" fill="#68aaff"/><circle cx="82" cy="373" r="3" fill="#b996ff"/>
-      </g>
-      <g fontSize="12" letterSpacing="2" fill="currentColor">
-        <text x="260" y="75" textAnchor="end">API</text><text x="-275" y="200">LOGIC</text><text x="265" y="419" textAnchor="end">DATA</text>
-      </g>
     </g>
+    {edges.map((d,i) => {
+      const off = (load.serviceDown && [1,3,5].includes(i)) || (i===6 && blocked);
+      return <g key={i} stroke={off ? "#ff8087" : i===6 ? "#ac91ff" : "#32c9fa"}>
+        <path d={d} strokeWidth="7" opacity=".1"/>
+        <path d={d} strokeWidth="1.6" opacity=".7" strokeDasharray={off ? "4 6" : undefined}/>
+        {!off && <path d={d} className="packet" strokeWidth="4" strokeLinecap="round" strokeDasharray="6 70"
+          style={{animationDuration: (90/load.traffic) + "s"}}/>}
+      </g>;
+    })}
+    {units.map(([x,y,name,Icon,tint],i) => {
+      const off = (i===2 && load.serviceDown) || (i===5 && blocked);
+      const color = off ? "#ff8087" : tint;
+      const left = x===156 || i===5;
+      const offset = left ? -1 : 1;
+      const labelX = (i===5 ? 82 : 44) * offset;
+      const labelY = i===5 ? 10 : -46;
+      return <g key={name} transform={`translate(${x} ${y})`}>
+        <ellipse cy="13" rx="118" ry="70" fill="url(#fade)" opacity=".045"/>
+        <g stroke={color} strokeWidth="1.5">
+          {[17,10,4].map(depth => <use key={depth} href="#diamond" y={depth} fill="#071225" strokeOpacity={depth===10 ? 1 : .55}/>)}
+          <use href="#diamond" fill="url(#tile)" style={{filter: "drop-shadow(0 3px 9px "+color+"55)"}}/>
+          <use href="#diamond" transform="scale(.83)" strokeOpacity=".35"/>
+          <path d="M-48 7l40 22q8 4 16 0l40-22" strokeWidth="2.5" opacity=".75"/>
+          {[12,20,28].map(dx => <path d={`M${dx} ${49-dx*.55}v3`} key={dx} strokeWidth="3"/>)}
+        </g>
+        <Icon x="-18" y="-20" size={36} color={color} strokeWidth={1.85}/>
+        <path d={i===5 ? "M-54 5l-26 14h-100" : `M${offset*32} -22l${offset*24} -15h${offset*78}`} stroke="currentColor" opacity=".62"/>
+        <circle cx={i===5 ? -54 : offset*32} cy={i===5 ? 5 : -22} r="3.2" fill={color}/>
+        <text x={labelX} y={labelY} textAnchor={left ? "end" : "start"} fill="var(--ink)" fontSize="16" fontWeight="550">{name}</text>
+        {off && <text className="offline" x={i===5 ? -82 : offset*70} y={i===5 ? 40 : -14} fill="var(--danger)" textAnchor={left ? "end" : "start"} fontSize="14">OFFLINE</text>}
+      </g>;
+    })}
   </svg>;
 }

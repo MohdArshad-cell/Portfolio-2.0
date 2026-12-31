@@ -34,7 +34,7 @@ const projects: Project[] = [
     mermaidCode: "graph TD; Vercel[React on Vercel] --> FastAPI --> Gemini; FastAPI --> Supabase[Supabase Auth and PostgreSQL]; FastAPI --> Redis; FastAPI --> Jinja2 --> Tectonic --> PDF; FastAPI --> Stripe[Stripe credits]",
   },
   {
-    id: "fusionrag", rank: 2, published: true, caseStudyReady: true,
+    id: "fusionrag", rank: 4, published: true, caseStudyReady: true,
     labId: "fusionrag",
     title: "FusionRAG", kind: "Engineering Prototype", aliases: [],
     github: "https://github.com/MohdArshad-cell/FusionRAG",
@@ -56,7 +56,7 @@ const projects: Project[] = [
     mermaidCode: "graph TD; Payment --> Orchestrator --> Fraud[Rule-based fraud evaluation]; Orchestrator --> Redis; Orchestrator --> Kafka --> Ledger --> PostgreSQL; Kafka --> Wallet --> Redis",
   },
   {
-    id: "flashtix", rank: 4, published: true, caseStudyReady: true,
+    id: "flashtix", rank: 2, published: true, caseStudyReady: true,
     labId: "flashtix",
     title: "FlashTix", kind: "Backend Service", aliases: [],
     github: "https://github.com/MohdArshad-cell/FlashTix",

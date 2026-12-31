@@ -3,7 +3,7 @@ import SectionTitle from "./SectionTitle";
 
 export default function Experience() {
   return <section className="block-section" id="experience">
-    <SectionTitle index="01" label="Career" title="Professional experience" />
+    <SectionTitle index="02" label="Career" title="Professional experience" />
     {[...new Set(experience.map(job => job.company))].map(company =>
       <div className="employer" key={company}>
         <div><h3>{company}</h3><span className="meta">Remote</span></div>

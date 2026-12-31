@@ -10,7 +10,7 @@ import { profile } from "@/data/profile";
 
 const sections = [
   ["about", "About"], ["experience", "Experience"], ["projects", "Projects"],
-  ["lab", "Lab"], ["clients", "Clients"], ["research", "Research"], ["writing", "Writing"],
+  ["lab", "Lab"], ["research", "Research"], ["writing", "Writing"],
 ];
 
 export default function Navbar() {
@@ -22,8 +22,10 @@ export default function Navbar() {
   const { theme, setTheme } = useTheme();
 
   useEffect(() => {
-    if (path !== "/") return;
     const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      document.documentElement.style.setProperty("--read", String(max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0));
+      if (path !== "/" || open) return;
       let section = "about";
       for (const [id] of [...sections, ["achievements"], ["contact"]]) {
         const element = document.getElementById(id);
@@ -33,8 +35,15 @@ export default function Navbar() {
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, [path]);
+    window.addEventListener("resize", update);
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [path, open]);
 
   function close() {
     if (open) trigger.current?.focus();
@@ -55,6 +64,7 @@ export default function Navbar() {
             (path.startsWith("/project/") && id === "projects") ||
             (path.startsWith("/lab") && id === "lab") ||
             (path.startsWith("/logs") && id === "writing")) ? "location" : undefined}>{name}</Link>)}
+        <Link href="/decisions" onClick={close} aria-current={path === "/decisions" ? "page" : undefined}>Decisions</Link>
         <a href={profile.resume} onClick={close}>Résumé</a>
         <button className="mode" aria-label={developer ? "Switch to recruiter view" : "Explore engineering details in developer view"}
           onClick={() => { close(); switchMode(); }}>{developer ? "Recruiter view" : "Developer view"}</button>

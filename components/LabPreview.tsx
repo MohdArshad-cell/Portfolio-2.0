@@ -1,3 +1,4 @@
+import SectionTitle from "./SectionTitle";
 import Link from "next/link";
 import { labs } from "@/data/labs";
 
@@ -12,9 +13,10 @@ export function Experiments({preview = false}: {preview?: boolean}) {
 
 export default function LabPreview() {
   return <section className="block-section" id="lab">
-    <Link className="eyebrow" href="/lab">Educational simulations ↗</Link>
-    <h2>System design lab</h2>
+    <SectionTitle index="04" label="Interactive simulations" title="System design lab" />
     <Experiments preview />
-    <Link className="text-link" href="/lab">Explore all {labs.length} experiments →</Link>
+    <div className="actions"><Link className="text-link" href="/lab">Explore all {labs.length} experiments →</Link>
+      <Link className="text-link" href="/decisions">Engineering decisions →</Link>
+    </div>
   </section>;
 }

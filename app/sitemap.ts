@@ -34,6 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl + "/compare" },
     { url: baseUrl + "/research/geosentinel" },
     { url: baseUrl + "/lab" },
+    { url: baseUrl + "/benchmarks" },
+    { url: baseUrl + "/decisions" },
     ...labs.map(l => ({ url: baseUrl + "/lab/" + l.id })),
     ...projects,
     ...logs,

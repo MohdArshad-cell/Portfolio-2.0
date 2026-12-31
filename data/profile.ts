@@ -1,7 +1,7 @@
 export const profile = {
   name: "Mohd Arshad",
-  role: "Software Engineer | Backend & AI Systems",
-  intro: "Building distributed systems, high-concurrency backend applications and AI-powered software using Java, Spring Boot, Python and modern cloud technologies.",
+  role: "Backend & AI Systems Engineer",
+  intro: "I build distributed systems in Java and Spring Boot. At HireEase, I led five developers and built a résumé optimization pipeline with Python, FastAPI and Gemini.",
   location: "Lucknow, India",
   email: "arshadmohd8574@gmail.com",
   github: "https://github.com/MohdArshad-cell",

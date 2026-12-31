@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Github, ExternalLink } from "lucide-react";
 import { caseStudies, projectUrl, type Project } from "@/data/projects";
+import { decisions } from "@/data/decisions";
+import { measurements } from "@/lib/benchmarks";
 import { studies } from "@/data/studies";
 import { getSortedLogsData } from "@/lib/markdown";
 import ReadmeReview from "./ReadmeReview";
@@ -15,6 +17,8 @@ const screens = [
 
 export default function ProjectClient({ project: p }: { project: Project }) {
   const study = studies[p.id];
+  const topics = decisions.filter(d => d.project === p.id);
+  const measured = ["fusionrag","eventpulse"].includes(p.id) ? measurements() : null;
   const next = caseStudies[caseStudies.findIndex(item => item.id === p.id) + 1];
   const articles = getSortedLogsData().filter(post => post.projectId === p.id);
   return <article className="reader">
@@ -29,6 +33,13 @@ export default function ProjectClient({ project: p }: { project: Project }) {
     </div>
     {p.demo && <p className="meta">Public tools are available without signing in. Account features require login.</p>}
     <ul className="tags">{p.tech.map(t => <li key={t}>{t}</li>)}</ul>
+    {measured && <section className="trace measurement">
+      <strong>Measured locally · Component test</strong>
+      <p>{p.id === "fusionrag" ?
+        `Rank fusion over loopback HTTP · p95 ${measured.fusion.p95} ms · p99 ${measured.fusion.p99.toFixed(3)} ms · ${measured.fusion.clients} clients. Excludes retrieval and generation.` :
+        `Circuit recovery · median ${(measured.breaker.p50 / 1000).toFixed(3)} s across ${measured.breaker.n} trials with a one-second cooldown. Excludes webhook delivery.`}</p>
+      <Link href={"/benchmarks#" + p.id}>Method, raw samples and runner ↗</Link>
+    </section>}
     {study && <>
       <h2>The problem</h2><p>{study.problem}</p>
       <h2>My contribution</h2><p>{study.contribution}</p>
@@ -44,15 +55,16 @@ export default function ProjectClient({ project: p }: { project: Project }) {
       <h2>Request flow</h2><ol>{study.flow.map(step => <li key={step}>{step}</li>)}</ol>
       {p.id === "gateflow" && <pre><code>{'@RateLimit\n@GetMapping("/limited")'}</code></pre>}
       <h2>Engineering decisions</h2>
+      {topics.map(d => <p key={d.id}><Link href={"/decisions#" + d.id}>{d.title} ↗</Link></p>)}
       <div className="table-scroll" tabIndex={0} role="region" aria-label="Engineering decisions">
         <table><thead><tr><th>Decision</th><th>Approach</th><th>Reason</th><th>Trade-off</th></tr></thead>
           <tbody>{study.decisions.map(row => <tr key={row[0]}>{row.map(cell => <td key={cell}>{cell}</td>)}</tr>)}</tbody>
         </table>
       </div>
-      <aside className="trace"><span className="eyebrow">Illustrative example</span><h3>{study.example}</h3>
+      <section className="trace"><span className="eyebrow">Illustrative example</span><h3>{study.example}</h3>
         <ol>{study.trace.map(step => <li key={step}>{step}</li>)}</ol>
         {p.id === "readme-pro" && <ReadmeReview />}
-      </aside>
+      </section>
       <h2>Failure handling and limitations</h2><p>{study.failure}</p>
       {study.sources?.map(([label, file]) => <a className="text-link" key={file} href={p.github + "/blob/main/" + file}>{label}<ExternalLink /></a>)}
       {p.metrics?.map(m => <p key={m.scope + m.statistic}><a href={m.evidenceUrl}>{m.scope} · {m.statistic} {m.value} {m.unit} · {m.date} · {m.conditions}</a></p>)}

@@ -10,6 +10,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 import TerminalWrapper from "@/components/TerminalWrapper";
 import "./globals.css";
+import "./portfolio.css";
 
 const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -18,6 +19,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: profile.name + " | " + profile.role,
   description: profile.intro,
+  authors: [{ name: profile.name, url: siteOrigin }],
+  creator: profile.name,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,13 +1,14 @@
+import Credentials from "./Credentials";
 import Link from "next/link";
 import { research } from "@/data/profile";
 import SectionTitle from "./SectionTitle";
 
 export default function Research() {
   return <section className="block-section" id="research">
-    <SectionTitle index="05" label="Research" title={research.name} />
+    <SectionTitle index="06" label="Academic work" title="Research and certifications" />
     <div className="paper">
       <div>
-        <p className="eyebrow">Conference paper presented</p>
+        <p className="eyebrow">{research.name} · Conference paper</p>
         <h3>{research.title}</h3>
         <p>{research.authors}</p>
       </div>
@@ -27,5 +28,6 @@ export default function Research() {
         <Link className="text-link" href="/research/geosentinel">Explore the historical example →</Link>
       </div>
     </div>
+    <Credentials />
   </section>;
 }

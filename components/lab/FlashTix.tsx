@@ -54,7 +54,10 @@ export default function FlashTix() {
       </div>
       {!plain && <div className="stages" aria-hidden="true">{events.map(({stage},i) =>
         <span key={stage} data-current={step === i}>{i ? "→ " : ""}{stage}</span>)}</div>}
-      <p role="status">{events[step].stage} · {events[step].detail}</p>
+      <p role="status">{compare ? strategies.map(safe => {
+        const row = trace(seats, buyers, safe)[step];
+        return <span className="strategy" key={String(safe)}>{safe ? "Atomic" : "Unprotected"} · {row.accepted} accepted, {row.rejected} rejected, {row.oversold} oversold</span>;
+      }) : events[step].stage + " · " + events[step].detail}</p>
     </div>
     <div className="table-scroll" tabIndex={0}>
       <table><caption>Booking totals at this step</caption>

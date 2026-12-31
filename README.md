@@ -2,15 +2,17 @@
 
 **[Live portfolio](https://portfolio-2-0-sigma-gray.vercel.app/) · [Résumé](https://portfolio-2-0-sigma-gray.vercel.app/asset/ARSHAD.pdf) · [LinkedIn](https://www.linkedin.com/in/mohd-arshad-156227314) · [GitHub](https://github.com/MohdArshad-cell)**
 
-I’m Mohd Arshad, a software engineer at HireEase based in Lucknow, India. I build backend services and AI applications with Java, Spring Boot, Python and FastAPI. This portfolio brings together **8 project case studies, 7 interactive simulations and 11 engineering articles**.
+I’m Mohd Arshad, a software engineer at HireEase based in Lucknow, India. I build backend services and AI applications with Java, Spring Boot, Python and FastAPI. This portfolio brings together **8 project case studies, 7 interactive labs, an architecture playground and 11 engineering articles**.
 
-[![Arshad_OS homepage with project, résumé and job comparison links beside a layered system diagram](docs/portfolio.jpg)](https://portfolio-2-0-sigma-gray.vercel.app/)
+[![Arshad_OS homepage with project, résumé and job comparison links beside an interactive architecture diagram](docs/portfolio.jpg)](https://portfolio-2-0-sigma-gray.vercel.app/)
 
 ## Where to start
 
 - **Review my work.** Browse [professional experience](https://portfolio-2-0-sigma-gray.vercel.app/#experience) or [compare a job description](https://portfolio-2-0-sigma-gray.vercel.app/compare) with evidence from specific projects and roles. The comparison runs in your browser and sends no pasted text to the server or an AI model.
 - **Try the flagship project.** Open [Career Catalyst](https://carrer-catalyst.vercel.app/) or follow the [résumé generation pipeline](https://portfolio-2-0-sigma-gray.vercel.app/logs/resume-generation) from a job description to a finished PDF.
 - **Explore a design decision.** In the [FlashTix lab](https://portfolio-2-0-sigma-gray.vercel.app/lab/flashtix), leave one seat and two buyers selected, then choose **Compare**. The unprotected path confirms both buyers. The atomic path confirms one and rejects the other. [Read how the locking strategies differ](https://portfolio-2-0-sigma-gray.vercel.app/logs/lock-comparison).
+- **Experiment with routing.** Open the [architecture playground](https://portfolio-2-0-sigma-gray.vercel.app/#playground). Disable service B, fail the database, then step through three failed batches. Restore the database and watch the backlog drain.
+- **Check the evidence.** The [engineering decisions](https://portfolio-2-0-sigma-gray.vercel.app/decisions) explain five trade-offs. The [component benchmarks](https://portfolio-2-0-sigma-gray.vercel.app/benchmarks) include a [reproducible runner](public/examples/components.py) and samples for [rank fusion](public/examples/fusion.csv), [cache lookups](public/examples/cache.csv) and [circuit recovery](public/examples/breaker.csv).
 
 ## Projects
 
@@ -50,6 +52,7 @@ Open [localhost:3000](http://localhost:3000). Try [the lab](http://localhost:300
 
 | Command | Purpose |
 | --- | --- |
+| `npm test -- --runInBand` | Run automated checks for the interface, simulation model, guide, content links and timing summaries |
 | `npm run lint` | Check the code with ESLint |
 | `npm run build` | Build the production site and validate types |
 | `npm start` | Serve the production build locally |
@@ -70,6 +73,8 @@ All settings are optional. Keep local secrets in an untracked `.env.local`.
 - Add a unique ID and rank to [project records](data/projects.ts). Keep `published` false while drafting. Add decisions, examples, failure modes and sources to [case studies](data/studies.ts), then set `caseStudyReady` when the page is ready.
 - Register simulations in [lab data](data/labs.ts) and the [lab route](app/lab/%5Bid%5D/page.tsx). Connect the project through `labId`.
 - Add Markdown to [content/logs](content/logs). The filename becomes the URL slug. Include a title, quoted ISO date, description, tags and an optional matching `projectId`. Use `draft: true` to keep a post out of public listings.
+- The [local guide](lib/guide.ts) answers the suggested questions without an API key. Use [decision records](data/decisions.ts) to link design notes, case studies and experiments.
+- To rerun the component benchmarks, follow the instructions on /benchmarks in a fresh directory. The runner extracts pinned modules from local Git repositories. Update the CSVs, conditions, coverage, date and expected results together after verifying any replacement run.
 - The [comparison logic](lib/compare.ts) checks up to 6,000 characters and 50 distinct requirements. Review the evidence links for seniority, duration and unrecognized terms.
 
 Run `npm run lint` and `npm run build` before publishing. Keep illustrative results separate from measured performance.

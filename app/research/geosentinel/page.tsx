@@ -2,7 +2,7 @@ import Link from "next/link";
 import { research } from "@/data/profile";
 import VoteExplorer from "./VoteExplorer";
 
-export const metadata = {title: "GeoSentinel methodology", alternates: {canonical: "/research/geosentinel"}};
+export const metadata = {title: "GeoSentinel methodology | Mohd Arshad", description: research.summary, alternates: {canonical: "/research/geosentinel"}};
 export default function GeoSentinel() {
   return <article className="reader">
     <Link href="/#research">← Research</Link>
