@@ -10,7 +10,6 @@ export default function Research() {
       <div>
         <p className="eyebrow">{research.name} · Conference paper</p>
         <h3>{research.title}</h3>
-        <p>{research.authors}</p>
       </div>
       <div>
         <h4>ADG 2026 conference presentation</h4>

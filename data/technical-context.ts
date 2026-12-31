@@ -9,7 +9,7 @@ export const professionalContext = JSON.stringify({
   employment: experience.map(({ company, role, dates, points }) => ({ company, role, dates, points })),
   education: [education.degree, education.school, education.period, education.grade],
   credentials: credentials.map(({ title }) => title),
-  research: [research.name, research.title, research.authors, research.presentation, research.summary],
+  research: [research.name, research.title, research.presentation, research.summary],
   projects: publishedProjects.map(project => ({
     name: project.title, aliases: project.aliases, description: project.desc,
     contribution: project.content, technologies: projectTags(project),

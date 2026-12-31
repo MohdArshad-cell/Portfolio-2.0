@@ -54,7 +54,6 @@ export const credentials = [
 export const research = {
   name: "GeoSentinel",
   title: "GeoSentinal: Real Time Geopolitical Tension Analysis Using Data Driven Approaches",
-  authors: "Mohammad Anas and Mohd Arshad",
-  presentation: "Presented by Mohd Arshad at the International Conference on AI in Digital Growth (ADG 2026), April 12, 2026.",
+  presentation: "Mohd Arshad co-authored this paper and presented it at the International Conference on AI in Digital Growth (ADG 2026) on April 12, 2026.",
   summary: "The paper examines relationships between narrative sentiment, geopolitical events and conflict escalation using natural language processing, statistical modeling and simulation.",
 };

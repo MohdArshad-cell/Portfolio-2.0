@@ -9,7 +9,7 @@ export default function GeoSentinel() {
     <p className="eyebrow">Conference paper presented · ADG 2026</p>
     <h1>{research.name}</h1>
     <p className="lead">{research.title}</p>
-    <p>{research.authors} · {research.presentation}</p>
+    <p>{research.presentation}</p>
     <p>{research.summary}</p>
     <h2>From narrative to time series</h2>
     <ol>
